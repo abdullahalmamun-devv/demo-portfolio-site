@@ -1,0 +1,42 @@
+# Abdullah Al Mamun (iamabdullah.dev)
+
+> Full-stack developer, systems architect, and tech founder operating SubsDrop, QuickMation, Pro Trainer IT, and MoneTrix, alongside free browser-local utilities including the Rectify document scanner.
+
+## Free Browser Tools
+
+- [Rectify — Browser-Local Document Scanner & Multi-Page PDF Studio](https://iamabdullah.dev/tools/rectify): Free, 100% on-device document scanner in the browser with zero server uploads and zero watermarks. Supports automatic perspective straightening, shadow cleanup, multi-page A4 PDF and ZIP export, under-100 KB / under-300 KB portal size optimization, custom W x H px dimensions, two-sided ID card A4 sheets, ink signatures, blackout/blur privacy redaction, and a live camera viewfinder.
+- [Rectify Developer Docs — Embed API & Client-Side NPM SDK](https://iamabdullah.dev/tools/rectify/docs): Developer documentation and live interactive playground for embedding Rectify in any web app via the `rectify-embed:v1` iframe/popup `postMessage` API or installing `@iamabdullah/rectify-sdk` (headless TypeScript engine, popup helper, and React hook/component). Runs 100% in the browser with zero server calls, zero API keys, and zero rate limits.
+- [TempMail (temp.subsdrop.com)](https://temp.subsdrop.com): Ultra-lightweight (<28 KB gzipped) open-source disposable email inbox powered by custom DNS MX routing (`smtp.catchmail.io`), 5-second non-blocking polling, and an open REST API.
+- [EnvLink CLI](https://www.npmjs.com/package/envlink): Open-source, zero-account CLI (`npx envlink create` / `npx envlink install <id>`) for sharing `.env` secrets with client-side AES-256-GCM encryption, mandatory passphrases, and automatic expiration.
+- [Meta CAPI SHA-256 PII Normalizer & event_id Generator](https://iamabdullah.dev/tools#meta-capi-normalizer): Client-side Web Crypto API utility for normalizing and SHA-256 hashing Meta Conversions API `user_data` fields and generating deterministic deduplication keys.
+
+## Primary Pages
+
+- [Home](https://iamabdullah.dev/): Overview of Abdullah Al Mamun's engineering work, ventures, and featured tools.
+- [Ventures](https://iamabdullah.dev/ventures): Detailed breakdown of four live production platforms, architectures, and operating roles.
+- [Case Studies](https://iamabdullah.dev/case-studies): Production engineering case studies covering caching, security hardening, payment proxies, and server-side attribution.
+- [Skills & Architecture](https://iamabdullah.dev/skills): Full-stack engineering capabilities across Node.js, Next.js, React, TypeScript, Redis, MongoDB, PostgreSQL, Linux hardening, and AI automation.
+- [Developer Tools](https://iamabdullah.dev/tools): Hub for Rectify, TempMail, EnvLink CLI, SubsDrop ecosystem utilities, and the interactive Meta CAPI normalizer.
+- [Technical Blog](https://iamabdullah.dev/blogs): Production post-mortems, backend systems notes, security guides, and marketing engineering blueprints.
+- [Contact](https://iamabdullah.dev/contact): Direct project inquiries and engineering consultation (`hello@iamabdullah.dev`).
+
+## Live Ventures
+
+- [SubsDrop](https://subsdrop.com): Founder & CEO. Digital subscription marketplace in Bangladesh offering 25+ tools (Canva Pro, ChatGPT Plus, Grammarly) with automated credential delivery, Cloudflare R2 media CDN, multi-rail payments, Live TV (`tv.subsdrop.com`), and TempMail (`temp.subsdrop.com`).
+- [QuickMation](https://quickmation.online): Co-Founder & Automation Architect. Enterprise AI and workflow automation agency building omnichannel chatbots (Messenger, Instagram DM, TikTok, Telegram, Web) on proprietary Node.js/Python engines and self-hosted n8n.
+- [Pro Trainer IT](https://www.protrainerit.com): Operator & Systems Lead. National IT academy headquartered in Chapainawabganj scaling across 64 districts with live cohorts in MERN, Python & ML, and DevOps on a Next.js 16 + AWS S3 presigned video LMS.
+- [MoneTrix](https://www.monetrix.shop): Architect & Creator. Digital goods e-commerce and automated delivery SaaS backed by an isolated private MongoDB VPC, HMAC payment proxy, and server-side Meta CAPI + sGTM tracking.
+
+## Technical Articles
+
+- [Stop Sharing .env Files via Inboxes: How to Securely Share Environment Secrets with Envlink](https://iamabdullah.dev/blogs/stop-sharing-env-files-inboxes-envlink-guide): Eliminating plaintext credential leaks in Slack, WhatsApp, and Telegram with client-side AES-256-GCM encryption via EnvLink CLI.
+- [Surviving a Zero-Day React2Shell Attack: How We Recovered Root & 100% CPU Under Peak Live Traffic](https://iamabdullah.dev/blogs/surviving-react2shell-cve-2025-55182-vps-recovery): Incident response post-mortem covering out-of-band VNC triage, cryptominer eradication, persistence scrubbing, and Docker CPU isolation after CVE-2025-55182.
+- [Why Client-Side Pixels Are Dead: Engineering Server-Side Meta CAPI & sGTM with Event Deduplication](https://iamabdullah.dev/blogs/engineering-server-side-meta-capi-sgtm-tracking): Dual-stream Meta Conversions API and Stape sGTM architecture with deterministic `event_id` deduplication and SHA-256 PII hashing achieving 99.4% match rate.
+- [Preventing Cache Stampedes with Singleflight & Multi-Tier Redis: Slashing P99 Latency to 22ms](https://iamabdullah.dev/blogs/singleflight-redis-cache-stampede-prevention-nodejs): Eliminating thundering herd database spikes with in-process L1 LRU, L2 Redis, and TypeScript singleflight request coalescing.
+- [Air-Gapping MongoDB in Production: Strict Firewall Whitelisting & Secure Payment Proxies in South Asia](https://iamabdullah.dev/blogs/air-gapping-mongodb-production-ufw-payment-proxy): Closing `0.0.0.0` MongoDB exposure via UFW whitelisting and securing bKash/Nagad payment webhooks with constant-time HMAC verification and Redis SETNX idempotency.
+- [Eliminating the SaaS Tax: Why We Built Proprietary AI Automation Engines over Zapier & n8n Cloud](https://iamabdullah.dev/blogs/building-proprietary-ai-automation-engines-vs-saas-tax): Architecture and cost comparison showing how dedicated VPS microservices plus self-hosted n8n cut automation overhead from ~$1,200/mo to ~$15/mo.
+- [Architecting a 28KB Disposable Email Platform: DNS MX Routing & Real-Time Ingress](https://iamabdullah.dev/blogs/architecting-ultra-lightweight-disposable-email-platform-28kb): Building `temp.subsdrop.com` with Vanilla JS, Vite 8, `smtp.catchmail.io` MX routing, and visibility-aware 429-backoff polling.
+
+## Full Reference
+
+- [Complete Knowledge Base (llms-full.txt)](https://iamabdullah.dev/llms-full.txt): Detailed factual profile, structured Rectify capabilities and Q&A, venture architectures, and article summaries for AI search and citation.

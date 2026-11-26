@@ -1,15 +1,14 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import {
-  Code2,
-  Copy,
-  Check,
-  ArrowRight,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "../components/SectionHeader";
 import { TechChip } from "../components/TechChip";
 import { Reveal } from "../components/Reveal";
+import { CodeBlock } from "../components/CodeBlock";
+import { ArchitectureDiagram } from "../components/ArchitectureDiagram";
+import { PixelCorners } from "../components/PixelMonogram";
+import { CaseStudiesSkeleton } from "../components/PageSkeletons";
+import { SITE_URL, absUrl } from "../lib/seo";
 
 export const Route = createFileRoute("/case-studies")({
   head: () => ({
@@ -35,18 +34,28 @@ export const Route = createFileRoute("/case-studies")({
         content:
           "Production engineering case studies: zero-day CVE recovery, Redis caching at 22ms P99, air-gapped MongoDB, server-side CAPI tracking, Python automation engines, and 28KB email infra.",
       },
-      { property: "og:url", content: "https://iamabdullah.dev/case-studies" },
+      { property: "og:url", content: absUrl("/case-studies") },
       { property: "og:locale", content: "en_US" },
-      { property: "og:image", content: "https://iamabdullah.dev/og-image.png" },
+      { property: "og:image", content: absUrl("/og-image.png") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Production Case Studies — Systems Architecture & Engineering Logs" },
+      {
+        property: "og:image:alt",
+        content: "Production Case Studies — Systems Architecture & Engineering Logs",
+      },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Production Case Studies — Systems Architecture & Engineering Logs" },
-      { name: "twitter:description", content: "Production engineering case studies: zero-day CVE recovery, Redis caching at 22ms P99, air-gapped MongoDB, server-side CAPI tracking, Python automation engines, and 28KB email infra." },
-      { name: "twitter:image", content: "https://iamabdullah.dev/og-image.png" },
+      {
+        name: "twitter:title",
+        content: "Production Case Studies — Systems Architecture & Engineering Logs",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Production engineering case studies: zero-day CVE recovery, Redis caching at 22ms P99, air-gapped MongoDB, server-side CAPI tracking, Python automation engines, and 28KB email infra.",
+      },
+      { name: "twitter:image", content: absUrl("/og-image.png") },
     ],
-    links: [{ rel: "canonical", href: "https://iamabdullah.dev/case-studies" }],
+    links: [{ rel: "canonical", href: absUrl("/case-studies") }],
     scripts: [
       {
         type: "application/ld+json",
@@ -57,23 +66,23 @@ export const Route = createFileRoute("/case-studies")({
             name: "Production Case Studies",
             description:
               "Real production engineering: zero-day CVE recovery, Redis caching at 22ms P99, air-gapped MongoDB, server-side CAPI tracking, Python automation engines, and 28KB email infra.",
-            url: "https://iamabdullah.dev/case-studies",
+            url: absUrl("/case-studies"),
             author: {
               "@type": "Person",
               name: "Abdullah Al Mamun",
-              url: "https://iamabdullah.dev",
+              url: SITE_URL,
             },
           },
           {
             "@context": "https://schema.org",
             "@type": "BreadcrumbList",
             itemListElement: [
-              { "@type": "ListItem", position: 1, name: "Home", item: "https://iamabdullah.dev/" },
+              { "@type": "ListItem", position: 1, name: "Home", item: absUrl("/") },
               {
                 "@type": "ListItem",
                 position: 2,
                 name: "Case Studies",
-                item: "https://iamabdullah.dev/case-studies",
+                item: absUrl("/case-studies"),
               },
             ],
           },
@@ -81,7 +90,8 @@ export const Route = createFileRoute("/case-studies")({
       },
     ],
   }),
-  component: ProjectsPage,
+  pendingComponent: CaseStudiesSkeleton,
+  component: CaseStudiesPage,
 });
 
 type Category = "all" | "security" | "infra" | "automation" | "tracking" | "tools";
@@ -160,8 +170,8 @@ rm -rf /tmp/.miner* /dev/shm/.shell*
 #       cpus: '0.25'
 #       memory: 512M
 
-# 5. Patch vulnerable dependencies and reboot isolated services
-npm audit fix --force
+# 5. Pin patched React / framework versions in package.json & lockfile
+npm ci --omit=dev
 docker compose -f docker-compose.prod.yml up -d --build`,
   },
   {
@@ -200,7 +210,10 @@ sudo ufw enable
 
 // 2. Hardened Payment Proxy Webhook Verifier (Node.js / Express)
 export async function paymentProxyHandler(req: Request, res: Response) {
-  const incomingSignature = req.headers["x-gateway-signature"] as string;
+  const incomingSignature = req.headers["x-gateway-signature"] as string | undefined;
+  if (!incomingSignature || !/^[a-f0-9]+$/i.test(incomingSignature)) {
+    return res.status(401).json({ error: "Missing or malformed signature" });
+  }
   const rawBody = req.body;
 
   // Cryptographic signature verification before any database interaction
@@ -209,7 +222,13 @@ export async function paymentProxyHandler(req: Request, res: Response) {
     .update(JSON.stringify(rawBody))
     .digest("hex");
 
-  if (incomingSignature !== expectedSignature) {
+  const incomingBuf = Buffer.from(incomingSignature, "hex");
+  const expectedBuf = Buffer.from(expectedSignature, "hex");
+
+  if (
+    incomingBuf.length !== expectedBuf.length ||
+    !crypto.timingSafeEqual(incomingBuf, expectedBuf)
+  ) {
     logger.warn(\`Unauthorized payment proxy webhook from IP: \${req.ip}\`);
     return res.status(401).json({ error: "Invalid signature payload" });
   }
@@ -240,7 +259,7 @@ export async function paymentProxyHandler(req: Request, res: Response) {
       { label: "Attribution Recovery", value: "+32%", change: "vs browser-only pixel" },
       { label: "Event Deduplication", value: "100%", change: "Unique event_id" },
       { label: "Ad-Blocker Bypass", value: "100%", change: "Server-to-Server CAPI" },
-      { label: "Event Quality Score", value: "9.6 / 10", change: "Meta Event Manager" },
+      { label: "Event Quality Score", value: "8.8 / 10", change: "Meta Event Manager" },
     ],
     stack: [
       "Server-Side GTM (sGTM)",
@@ -516,18 +535,11 @@ export async function fetchMailboxMessages() {
   },
 ];
 
-function ProjectsPage() {
+function CaseStudiesPage() {
   const [filter, setFilter] = useState<Category>("all");
-  const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const filtered =
     filter === "all" ? caseStudies : caseStudies.filter((c) => c.category === filter);
-
-  const copyCode = (id: string, code: string) => {
-    navigator.clipboard.writeText(code);
-    setCopiedId(id);
-    setTimeout(() => setCopiedId(null), 2000);
-  };
 
   const filterTabs: { key: Category; label: string }[] = [
     { key: "all", label: "All Systems" },
@@ -554,8 +566,8 @@ function ProjectsPage() {
             onClick={() => setFilter(t.key)}
             className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-all whitespace-nowrap shrink-0 ${
               filter === t.key
-                ? "bg-white text-black font-semibold shadow-sm"
-                : "border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/20"
+                ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold shadow-sm"
+                : "border border-[var(--border)] bg-[var(--surface)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--border-strong)]"
             }`}
           >
             {t.label}
@@ -567,25 +579,28 @@ function ProjectsPage() {
       <div className="mt-8 sm:mt-12 space-y-8 sm:space-y-12">
         {filtered.map((item, idx) => {
           return (
-            <Reveal key={item.id}>
+            <Reveal key={item.id} delay={Math.min(idx * 0.05, 0.2)}>
               <article
                 id={item.id}
-                className="rounded-2xl border border-white/[0.08] bg-[#0c0e14]/80 p-5 sm:p-8 lg:p-9 transition-colors hover:border-white/15 shadow-xl scroll-mt-24"
+                className="paper-card relative rounded-2xl p-5 sm:p-8 lg:p-9 transition-colors hover:border-[var(--border-strong)] scroll-mt-24"
               >
+                <PixelCorners inset="10px" />
                 {/* Header */}
-                <header className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 border-b border-white/[0.06]">
+                <header className="flex flex-col lg:flex-row lg:items-start justify-between gap-4 pb-6 border-b border-[var(--border)]">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                      <span className="text-blue-400 font-semibold uppercase tracking-wider">
+                      <span className="text-[var(--accent-blue)] font-semibold uppercase tracking-wider">
                         {item.codeBadge}
                       </span>
-                      <span className="text-zinc-600">•</span>
-                      <span className="text-zinc-400">Architecture Specification 0{idx + 1}</span>
+                      <span className="text-[var(--muted-foreground)]">•</span>
+                      <span className="text-[var(--muted-foreground)] tabular-nums">
+                        Architecture Specification {String(idx + 1).padStart(2, "0")}
+                      </span>
                     </div>
-                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-white">
+                    <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[var(--foreground)]">
                       {item.title}
                     </h2>
-                    <p className="text-xs sm:text-sm text-zinc-400 max-w-3xl leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl leading-relaxed">
                       {item.subtitle}
                     </p>
                   </div>
@@ -598,14 +613,18 @@ function ProjectsPage() {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                          className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                             link.isPrimary
-                              ? "bg-blue-600 text-white hover:bg-blue-500 shadow-sm"
-                              : "border border-white/10 bg-white/5 text-zinc-300 hover:bg-white/10 hover:text-white"
+                              ? "bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90"
+                              : "border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--foreground)] hover:border-[var(--border-strong)]"
                           }`}
                         >
                           <span>{link.label}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-zinc-400" />
+                          <ArrowUpRight
+                            className={`h-3.5 w-3.5 ${
+                              link.isPrimary ? "opacity-85" : "text-[var(--muted-foreground)]"
+                            }`}
+                          />
                         </a>
                       ))}
                     </div>
@@ -617,25 +636,25 @@ function ProjectsPage() {
                   {/* Left Column: Narrative (7 cols) */}
                   <div className="lg:col-span-7 space-y-6">
                     <div>
-                      <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-semibold">
+                      <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">
                         The Operational Challenge
                       </h3>
-                      <p className="mt-2 text-sm text-zinc-300 leading-relaxed">
+                      <p className="mt-2 text-sm text-[var(--foreground-secondary)] leading-relaxed">
                         {item.problem}
                       </p>
                     </div>
 
                     <div>
-                      <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-semibold">
+                      <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">
                         Architectural Resolution &amp; Implementation
                       </h3>
-                      <p className="mt-2 text-sm text-zinc-300 leading-relaxed">
+                      <p className="mt-2 text-sm text-[var(--foreground-secondary)] leading-relaxed">
                         {item.solution}
                       </p>
                     </div>
 
                     <div>
-                      <h3 className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-semibold">
+                      <h3 className="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold">
                         Core Technologies
                       </h3>
                       <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -650,7 +669,7 @@ function ProjectsPage() {
                         <Link
                           to="/blogs/$slug"
                           params={{ slug: item.blogSlug }}
-                          className="inline-flex items-center gap-1.5 font-mono text-xs text-blue-400 hover:text-blue-300 transition-colors"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--accent-blue)] hover:opacity-80 transition-opacity"
                         >
                           <span>Read Full Production Post-Mortem &amp; Field Note</span>
                           <ArrowRight className="h-3.5 w-3.5" />
@@ -662,21 +681,23 @@ function ProjectsPage() {
                   {/* Right Column: Telemetry & Production Code (5 cols) */}
                   <aside className="lg:col-span-5 space-y-5">
                     {/* Telemetry Card */}
-                    <div className="rounded-xl border border-white/[0.06] bg-black/40 p-5">
-                      <h4 className="font-mono text-xs uppercase tracking-wider text-zinc-400 font-semibold pb-3 border-b border-white/[0.06]">
+                    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-5">
+                      <h4 className="font-mono text-xs uppercase tracking-wider text-[var(--muted-foreground)] font-semibold pb-3 border-b border-[var(--border)]">
                         Verified Telemetry &amp; Metrics
                       </h4>
                       <dl className="mt-3.5 grid grid-cols-2 gap-3">
                         {item.telemetry.map((t) => (
                           <div
                             key={t.label}
-                            className="rounded-lg border border-white/[0.04] bg-white/[0.02] p-3"
+                            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3"
                           >
-                            <dt className="text-[11px] font-mono text-zinc-400">{t.label}</dt>
-                            <dd className="mt-1 font-mono text-base font-bold text-white tracking-tight">
+                            <dt className="text-[11px] font-mono text-[var(--muted-foreground)]">
+                              {t.label}
+                            </dt>
+                            <dd className="mt-1 font-mono text-base font-bold text-[var(--foreground)] tracking-tight tabular-nums">
                               {t.value}
                             </dd>
-                            <dd className="mt-0.5 text-[10px] font-mono text-emerald-400">
+                            <dd className="mt-0.5 text-[10px] font-mono text-[var(--status-emerald)]">
                               {t.change}
                             </dd>
                           </div>
@@ -685,39 +706,11 @@ function ProjectsPage() {
                     </div>
 
                     {/* Production Code Excerpt */}
-                    <div className="rounded-xl border border-white/[0.06] bg-[#080a0f] overflow-hidden">
-                      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5 bg-black/50">
-                        <div className="flex items-center gap-2">
-                          <Code2 className="h-3.5 w-3.5 text-blue-400" />
-                          <span className="font-mono text-zinc-400 text-[11px]">
-                            Production Implementation
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => copyCode(item.id, item.codeSnippet)}
-                          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-zinc-400 hover:text-white transition-colors"
-                        >
-                          {copiedId === item.id ? (
-                            <>
-                              <Check className="h-3 w-3 text-emerald-400" />
-                              <span className="text-emerald-400">Copied</span>
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-3 w-3" />
-                              <span>Copy</span>
-                            </>
-                          )}
-                        </button>
-                      </div>
-
-                      <div className="p-4 overflow-x-auto text-[11px] font-mono text-zinc-300 leading-relaxed max-h-[260px] overflow-y-auto">
-                        <pre>
-                          <code>{item.codeSnippet}</code>
-                        </pre>
-                      </div>
-                    </div>
+                    <CodeBlock
+                      code={item.codeSnippet}
+                      filename="Production Implementation"
+                      maxHeightClass="max-h-[280px]"
+                    />
                   </aside>
                 </div>
               </article>
@@ -726,30 +719,39 @@ function ProjectsPage() {
         })}
       </div>
 
+      {/* Interactive System Topology */}
+      <Reveal>
+        <section aria-label="Interactive System Topology" className="mt-12 sm:mt-16">
+          <ArchitectureDiagram />
+        </section>
+      </Reveal>
+
       {/* High-Impact Consultation CTA */}
       <Reveal>
-        <div className="mt-12 sm:mt-16 rounded-2xl border border-white/[0.08] bg-[#0c0e14]/90 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6 shadow-xl">
+        <div className="mt-12 sm:mt-16 paper-card relative rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <PixelCorners />
           <div>
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-blue-400">
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent-blue)]">
               Systems Engineering Collaboration
             </span>
-            <h2 className="mt-1.5 text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h2 className="mt-1.5 text-xl sm:text-2xl font-bold text-[var(--foreground)] tracking-tight">
               Need High-Concurrency Systems or Incident Response?
             </h2>
-            <p className="mt-1 max-w-xl text-xs sm:text-sm text-zinc-400 leading-relaxed">
-              I help high-growth ventures build fault-tolerant backend infrastructure, Python automation engines, server-side tracking, and payment gateways with zero downtime.
+            <p className="mt-1 max-w-xl text-xs sm:text-sm text-[var(--foreground-secondary)] leading-relaxed">
+              I help high-growth ventures build fault-tolerant backend infrastructure, Python
+              automation engines, server-side tracking, and payment gateways with zero downtime.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">
             <Link
               to="/contact"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-blue-500"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 py-2 text-xs font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               Initiate Consultation <ArrowRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               to="/skills"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-medium text-zinc-200 transition-colors hover:border-white/20 hover:bg-white/[0.08] hover:text-white shadow-sm"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--border-strong)]"
             >
               Review Technical Stack
             </Link>

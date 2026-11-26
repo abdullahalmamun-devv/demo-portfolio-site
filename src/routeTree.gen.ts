@@ -10,24 +10,21 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as VenturesRouteImport } from './routes/ventures'
-import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as SkillsRouteImport } from './routes/skills'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CaseStudiesRouteImport } from './routes/case-studies'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
+import { Route as ToolsRectifyIndexRouteImport } from './routes/tools.rectify.index'
+import { Route as ToolsRectifyDocsRouteImport } from './routes/tools.rectify.docs'
 
 const VenturesRoute = VenturesRouteImport.update({
   id: '/ventures',
   path: '/ventures',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ToolsRoute = ToolsRouteImport.update({
-  id: '/tools',
-  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SkillsRoute = SkillsRouteImport.update({
@@ -60,6 +57,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsIndexRoute = ToolsIndexRouteImport.update({
+  id: '/tools/',
+  path: '/tools/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogsIndexRoute = BlogsIndexRouteImport.update({
   id: '/blogs/',
   path: '/blogs/',
@@ -70,6 +72,16 @@ const BlogsSlugRoute = BlogsSlugRouteImport.update({
   path: '/blogs/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsRectifyIndexRoute = ToolsRectifyIndexRouteImport.update({
+  id: '/tools/rectify/',
+  path: '/tools/rectify/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRectifyDocsRoute = ToolsRectifyDocsRouteImport.update({
+  id: '/tools/rectify/docs',
+  path: '/tools/rectify/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -78,10 +90,12 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
-  '/tools': typeof ToolsRoute
   '/ventures': typeof VenturesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/blogs/': typeof BlogsIndexRoute
+  '/tools/': typeof ToolsIndexRoute
+  '/tools/rectify/docs': typeof ToolsRectifyDocsRoute
+  '/tools/rectify/': typeof ToolsRectifyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -90,10 +104,12 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
-  '/tools': typeof ToolsRoute
   '/ventures': typeof VenturesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/blogs': typeof BlogsIndexRoute
+  '/tools': typeof ToolsIndexRoute
+  '/tools/rectify/docs': typeof ToolsRectifyDocsRoute
+  '/tools/rectify': typeof ToolsRectifyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -103,10 +119,12 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/projects': typeof ProjectsRoute
   '/skills': typeof SkillsRoute
-  '/tools': typeof ToolsRoute
   '/ventures': typeof VenturesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
   '/blogs/': typeof BlogsIndexRoute
+  '/tools/': typeof ToolsIndexRoute
+  '/tools/rectify/docs': typeof ToolsRectifyDocsRoute
+  '/tools/rectify/': typeof ToolsRectifyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -117,10 +135,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/skills'
-    | '/tools'
     | '/ventures'
     | '/blogs/$slug'
     | '/blogs/'
+    | '/tools/'
+    | '/tools/rectify/docs'
+    | '/tools/rectify/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -129,10 +149,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/skills'
-    | '/tools'
     | '/ventures'
     | '/blogs/$slug'
     | '/blogs'
+    | '/tools'
+    | '/tools/rectify/docs'
+    | '/tools/rectify'
   id:
     | '__root__'
     | '/'
@@ -141,10 +163,12 @@ export interface FileRouteTypes {
     | '/contact'
     | '/projects'
     | '/skills'
-    | '/tools'
     | '/ventures'
     | '/blogs/$slug'
     | '/blogs/'
+    | '/tools/'
+    | '/tools/rectify/docs'
+    | '/tools/rectify/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -154,10 +178,12 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ProjectsRoute: typeof ProjectsRoute
   SkillsRoute: typeof SkillsRoute
-  ToolsRoute: typeof ToolsRoute
   VenturesRoute: typeof VenturesRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
+  ToolsIndexRoute: typeof ToolsIndexRoute
+  ToolsRectifyDocsRoute: typeof ToolsRectifyDocsRoute
+  ToolsRectifyIndexRoute: typeof ToolsRectifyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -167,13 +193,6 @@ declare module '@tanstack/react-router' {
       path: '/ventures'
       fullPath: '/ventures'
       preLoaderRoute: typeof VenturesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/tools': {
-      id: '/tools'
-      path: '/tools'
-      fullPath: '/tools'
-      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/skills': {
@@ -218,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/': {
+      id: '/tools/'
+      path: '/tools'
+      fullPath: '/tools/'
+      preLoaderRoute: typeof ToolsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blogs/': {
       id: '/blogs/'
       path: '/blogs'
@@ -232,6 +258,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/rectify/': {
+      id: '/tools/rectify/'
+      path: '/tools/rectify'
+      fullPath: '/tools/rectify/'
+      preLoaderRoute: typeof ToolsRectifyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools/rectify/docs': {
+      id: '/tools/rectify/docs'
+      path: '/tools/rectify/docs'
+      fullPath: '/tools/rectify/docs'
+      preLoaderRoute: typeof ToolsRectifyDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -242,10 +282,12 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ProjectsRoute: ProjectsRoute,
   SkillsRoute: SkillsRoute,
-  ToolsRoute: ToolsRoute,
   VenturesRoute: VenturesRoute,
   BlogsSlugRoute: BlogsSlugRoute,
   BlogsIndexRoute: BlogsIndexRoute,
+  ToolsIndexRoute: ToolsIndexRoute,
+  ToolsRectifyDocsRoute: ToolsRectifyDocsRoute,
+  ToolsRectifyIndexRoute: ToolsRectifyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,6 +1,6 @@
 /**
  * Central SEO configuration for iamabdullah.dev
- * Single source of truth for site URL, GA4, GSC verification and image paths.
+ * Single source of truth for site URL, GA4, GSC/Bing verification and image paths.
  */
 
 export const SITE_URL = "https://iamabdullah.dev";
@@ -27,7 +27,7 @@ export function postOgImagePath(slug: string): string {
 /** GA4 measurement ID injected via environment (VITE_GA4_ID). Empty string disables the tag. */
 export const GA4_ID: string =
   (import.meta.env?.VITE_GA4_ID as string | undefined) ??
-  (typeof process !== "undefined" ? process.env?.VITE_GA4_ID ?? "" : "");
+  (typeof process !== "undefined" ? (process.env?.VITE_GA4_ID ?? "") : "");
 
 /**
  * Google Search Console HTML-file-free verification meta tag content
@@ -35,7 +35,15 @@ export const GA4_ID: string =
  */
 export const GSC_VERIFICATION: string =
   (import.meta.env?.VITE_GSC_VERIFICATION as string | undefined) ??
-  (typeof process !== "undefined" ? process.env?.VITE_GSC_VERIFICATION ?? "" : "");
+  (typeof process !== "undefined" ? (process.env?.VITE_GSC_VERIFICATION ?? "") : "");
+
+/**
+ * Microsoft Bing / Edge / Copilot Webmaster Tools verification meta tag content
+ * (the value inside <meta name="msvalidate.01" content="..." />).
+ */
+export const BING_VERIFICATION: string =
+  (import.meta.env?.VITE_BING_VERIFICATION as string | undefined) ??
+  (typeof process !== "undefined" ? (process.env?.VITE_BING_VERIFICATION ?? "") : "");
 
 /** ISO lastmod for a blog post (dateModified falls back to publish date). */
 export function postLastmod(isoDate: string, dateModified?: string): string {

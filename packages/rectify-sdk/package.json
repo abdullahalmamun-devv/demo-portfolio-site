@@ -1,0 +1,63 @@
+{
+  "name": "@iamabdullah/rectify-sdk",
+  "version": "1.0.1",
+  "description": "Client-side document scanner SDK & embeddable postMessage widget — ONNX corner detection, perspective warp, Magic Color/B&W filters, multi-page PDF/ZIP export, under-100KB portal compression, ink signatures, and privacy redaction.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Abdullah Al Mamun <hello@iamabdullah.dev>",
+  "homepage": "https://iamabdullah.dev/tools/rectify/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdullahalmamun-devv/my-portfolio.git",
+    "directory": "packages/rectify-sdk"
+  },
+  "keywords": [
+    "document-scanner",
+    "perspective-warp",
+    "onnx",
+    "wasm",
+    "pdf-export",
+    "camscanner",
+    "ocr-preprocess",
+    "redaction",
+    "signature",
+    "embed-widget",
+    "react",
+    "zero-dependency"
+  ],
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./embed": {
+      "types": "./dist/embed.d.ts",
+      "import": "./dist/embed.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./assets/*": "./assets/*"
+  },
+  "files": [
+    "dist",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"const fs=require('node:fs');fs.cpSync('src/core/vendor','dist/core/vendor',{recursive:true});\""
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}

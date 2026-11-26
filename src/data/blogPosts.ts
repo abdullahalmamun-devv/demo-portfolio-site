@@ -50,7 +50,7 @@ export interface BlogPost {
   sections: BlogSection[];
 }
 
-export const blogPosts: BlogPost[] = [
+const rawBlogPosts: BlogPost[] = [
   {
     id: "stop-sharing-env-files-inboxes-envlink-guide",
     slug: "stop-sharing-env-files-inboxes-envlink-guide",
@@ -64,14 +64,7 @@ export const blogPosts: BlogPost[] = [
     category: "security",
     categoryLabel: "Developer Security & Tooling",
     featured: true,
-    tags: [
-      "Secrets Management",
-      "CLI Tooling",
-      "AES-256",
-      "DevOps",
-      "Envlink",
-      "Node.js",
-    ],
+    tags: ["Secrets Management", "CLI Tooling", "AES-256", "DevOps", "Envlink", "Node.js"],
     imageAlt:
       "Title card for the EnvLink guide — securely sharing environment variables across developer teams without inbox leaks",
     relatedSlugs: [
@@ -121,10 +114,19 @@ export const blogPosts: BlogPost[] = [
       },
     ],
     toc: [
-      { id: "the-inbox-env-anti-pattern", title: "1. The 'Inbox .env' Anti-Pattern & Why It Kills Security" },
+      {
+        id: "the-inbox-env-anti-pattern",
+        title: "1. The 'Inbox .env' Anti-Pattern & Why It Kills Security",
+      },
       { id: "what-is-envlink", title: "2. What is EnvLink & How It Works" },
-      { id: "creating-secrets-workflow", title: "3. Creating & Sharing Encrypted Secrets: The create Workflow" },
-      { id: "installing-secrets-workflow", title: "4. Recipient Decryption & One-Command Installation" },
+      {
+        id: "creating-secrets-workflow",
+        title: "3. Creating & Sharing Encrypted Secrets: The create Workflow",
+      },
+      {
+        id: "installing-secrets-workflow",
+        title: "4. Recipient Decryption & One-Command Installation",
+      },
       { id: "security-guarantees", title: "5. Architecture & Security Guarantees (AES-256-GCM)" },
       { id: "tooling-links-community", title: "6. Official Resources & Command Reference" },
     ],
@@ -271,8 +273,7 @@ npx envlink install el_a872bc91ef`,
       "stop-sharing-env-files-inboxes-envlink-guide",
     ],
     seo: {
-      metaTitle:
-        "React2Shell CVE-2025-55182: VPS Recovery Post-Mortem — Abdullah Al Mamun",
+      metaTitle: "React2Shell CVE-2025-55182: VPS Recovery Post-Mortem — Abdullah Al Mamun",
       metaDescription:
         "A real post-mortem: zero-day RCE pinned our VPS at 100% CPU mid-traffic. VNC rescue, cron persistence purge, container hardening — zero data loss.",
       keywords: [
@@ -474,8 +475,7 @@ networks:
       "singleflight-redis-cache-stampede-prevention-nodejs",
     ],
     seo: {
-      metaTitle:
-        "Meta CAPI + sGTM: Event Deduplication Guide (Real Numbers) — Abdullah Al Mamun",
+      metaTitle: "Meta CAPI + sGTM: Event Deduplication Guide (Real Numbers) — Abdullah Al Mamun",
       metaDescription:
         "Production blueprint for server-side Meta CAPI via sGTM: deterministic event_id dedup, SHA-256 PII hashing, 99.4% match rate, EMQ 8.8/10.",
       keywords: [
@@ -904,6 +904,79 @@ sudo ufw status verbose`,
           "• Replay attacks are prevented via mandatory timestamp validation (<5 minute drift) and transaction UUID idempotency checks using Redis SETNX locks.",
         ],
       },
+      {
+        id: "replay-attack-defense",
+        title: "4. Idempotency & Replay Attack Defense",
+        paragraphs: [
+          "Cryptographic HMAC verification proves that a webhook originated from your payment gateway, but it does not stop a valid payload from being replayed. Network retries, gateway redeliveries, or an attacker re-submitting a captured webhook request can trigger duplicate wallet credits or repeated subscription provisioning if the handler is not idempotent.",
+          "Our payment proxy enforces three sequential gates before any MongoDB write executes:",
+          "1. Bounded Timestamp Drift: Every webhook carries a signed Unix timestamp. Requests older than 300 seconds (or more than 300 seconds in the future) are rejected immediately with HTTP 401, tightly bounding the window in which a captured payload could ever be replayed.",
+          "2. Constant-Time Signature Check: The computed HMAC-SHA256 digest is compared against the header signature via Node's crypto.timingSafeEqual after verifying identical byte lengths. Using standard === string equality leaks timing differentials and fails closed poorly on malformed hex strings.",
+          "3. Atomic Redis Idempotency Lock (SETNX): Before updating order state, the proxy executes an atomic Redis SET with NX and EX flags keyed on gateway + transaction UUID (e.g., webhook:idemp:bkash:<trxId>). Because SET NX is atomic in single-threaded Redis, concurrent duplicate webhooks cannot race past the check—only the first worker proceeds while duplicates return HTTP 200 idempotently.",
+        ],
+        codeBlock: {
+          language: "typescript",
+          filename: "lib/webhook-idempotency.ts",
+          code: `import crypto from "node:crypto";
+import Redis from "ioredis";
+
+const redis = new Redis(process.env.REDIS_URL!);
+const MAX_DRIFT_SECONDS = 300; // 5-minute replay window
+const IDEMPOTENCY_TTL_SECONDS = 60 * 60 * 24; // 24-hour lock retention
+
+export interface WebhookCheckInput {
+  rawBody: Buffer;
+  signatureHex: string;
+  timestampSec: number;
+  transactionId: string;
+  gateway: string;
+  secret: string;
+}
+
+export async function verifyAndLockWebhook(
+  input: WebhookCheckInput
+): Promise<{ status: "accepted" | "duplicate" | "rejected"; reason?: string }> {
+  // 1. Reject stale or future-dated payloads outside drift window
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (Math.abs(nowSec - input.timestampSec) > MAX_DRIFT_SECONDS) {
+    return { status: "rejected", reason: "Timestamp drift exceeded" };
+  }
+
+  // 2. Constant-time HMAC-SHA256 verification over timestamp + raw body
+  const expected = crypto
+    .createHmac("sha256", input.secret)
+    .update(\`\${input.timestampSec}.\`)
+    .update(input.rawBody)
+    .digest();
+
+  const received = Buffer.from(input.signatureHex, "hex");
+  if (
+    received.length !== expected.length ||
+    !crypto.timingSafeEqual(expected, received)
+  ) {
+    return { status: "rejected", reason: "Invalid HMAC signature" };
+  }
+
+  // 3. Atomic Redis SETNX idempotency lock prevents duplicate settlement
+  const lockKey = \`webhook:idemp:\${input.gateway}:\${input.transactionId}\`;
+  const acquired = await redis.set(
+    lockKey,
+    String(nowSec),
+    "EX",
+    IDEMPOTENCY_TTL_SECONDS,
+    "NX"
+  );
+
+  if (acquired !== "OK") {
+    return { status: "duplicate" };
+  }
+
+  return { status: "accepted" };
+}`,
+        },
+        keyTakeaway:
+          "Pairing a 5-minute timestamp drift window with crypto.timingSafeEqual and an atomic Redis SET NX lock turns payment webhooks into a strictly once-processed settlement boundary.",
+      },
     ],
   },
   {
@@ -988,6 +1061,18 @@ sudo ufw status verbose`,
           "Clients maintain 100% data ownership, achieve sub-100ms response latencies, and never pay per-task vendor markups.",
         ],
       },
+      {
+        id: "real-world-cost-comparison",
+        title: "3. Cost Comparison: $1,200/mo vs $15/mo",
+        paragraphs: [
+          "Consider a mid-size e-commerce brand processing 25,000 customer support conversations per month across Messenger, Instagram DM, and WhatsApp. Each multi-step interaction (webhook ingest, customer lookup, LLM classification, order status query, reply dispatch, CRM log) consumes 5 to 6 billable operations—totaling 125,000+ monthly tasks.",
+          "• Per-Task SaaS Automation (Zapier / Make / n8n Cloud): At 100k–150k tasks/month, multi-seat SaaS plans plus overage tiers routinely land between $900 and $1,200+/month before LLM token spend. Every new channel or retry loop directly inflates the invoice, and customer transcripts pass through third-party multi-tenant servers.",
+          "• Dedicated VPS + Custom Microservices + Self-Hosted n8n: A single 4 vCPU / 8GB RAM cloud VPS (~$12–$15/month) comfortably runs Dockerized PostgreSQL, Redis, a self-hosted n8n worker for low-code internal workflows, and custom Node.js/Python webhook microservices for high-frequency omnichannel bots. Whether the store handles 50,000 or 500,000 webhook events in a flash sale, the infrastructure bill stays flat at ~$15/month, and clients pay OpenAI/Anthropic directly at raw provider token rates.",
+          "• Operational Reality: Self-hosting is not zero-maintenance—it requires automated daily PostgreSQL dumps, Docker restart policies, TLS renewal, and health-check alerts. Because we standardize those into an IaC deployment template, the one-time engineering setup pays for itself inside the first billing cycle and eliminates recurring vendor lock-in permanently.",
+        ],
+        keyTakeaway:
+          "Replacing per-task SaaS automation with a $15/month dedicated VPS running custom Node.js/Python microservices and self-hosted n8n cuts recurring orchestration overhead by over 95% while giving clients full data sovereignty.",
+      },
     ],
   },
   {
@@ -1057,7 +1142,89 @@ sudo ufw status verbose`,
           "A non-blocking client-side polling engine checks for incoming verification emails every 5 seconds with automatic 429 rate-limit backoff.",
         ],
       },
+      {
+        id: "polling-lifecycle",
+        title: "3. Non-Blocking 5-Second Polling Lifecycle",
+        paragraphs: [
+          "A common mistake in lightweight inbox utilities is calling setInterval(fetchInbox, 5000). On congested 3G connections where an API response takes 6 seconds, blind intervals stack overlapping HTTP requests in memory, drain mobile batteries on backgrounded tabs, and trigger upstream HTTP 429 storms.",
+          "Instead, temp.subsdrop.com runs a self-scheduling recursive setTimeout loop governed by three production safeguards:",
+          "1. Strict Overlap Prevention: The next 5-second timer is only scheduled inside the finally block after the active fetch settles (or aborts), guaranteeing at most one in-flight request per tab.",
+          "2. Page Visibility Pausing: Listening to document.visibilitychange suspends polling the moment document.hidden becomes true and fires an immediate refresh when the user switches back from their OTP signup tab—cutting idle API traffic by over 65%.",
+          "3. HTTP 429 Exponential Backoff: Whenever the ingress gateway signals rate limiting (status 429), the poller honors the Retry-After header if provided or doubles its delay up to a 60-second cap, resetting smoothly to 5 seconds on the next 200 OK.",
+        ],
+        codeBlock: {
+          language: "javascript",
+          filename: "src/poller.js",
+          code: `export function createMailboxPoller({ fetchMessages, onMessages, baseDelayMs = 5000 }) {
+  const MAX_DELAY_MS = 60_000;
+  let currentDelayMs = baseDelayMs;
+  let timerId = null;
+  let controller = null;
+  let stopped = false;
+
+  const scheduleNext = (delay) => {
+    if (stopped || document.hidden) return;
+    clearTimeout(timerId);
+    timerId = setTimeout(poll, delay);
+  };
+
+  async function poll() {
+    if (stopped || document.hidden) return;
+
+    controller?.abort();
+    controller = new AbortController();
+
+    try {
+      const res = await fetchMessages(controller.signal);
+
+      if (res.status === 429) {
+        const retryAfterSec = Number(res.headers.get("Retry-After"));
+        currentDelayMs = Number.isFinite(retryAfterSec) && retryAfterSec > 0
+          ? Math.min(retryAfterSec * 1000, MAX_DELAY_MS)
+          : Math.min(currentDelayMs * 2, MAX_DELAY_MS);
+        return;
+      }
+
+      if (res.ok) {
+        currentDelayMs = baseDelayMs;
+        onMessages(await res.json());
+      }
+    } catch (err) {
+      if (err?.name !== "AbortError") {
+        currentDelayMs = Math.min(currentDelayMs * 2, MAX_DELAY_MS);
+      }
+    } finally {
+      scheduleNext(currentDelayMs);
+    }
+  }
+
+  const handleVisibility = () => {
+    if (document.hidden) {
+      clearTimeout(timerId);
+      controller?.abort();
+    } else if (!stopped) {
+      poll();
+    }
+  };
+
+  document.addEventListener("visibilitychange", handleVisibility);
+  poll();
+
+  return () => {
+    stopped = true;
+    clearTimeout(timerId);
+    controller?.abort();
+    document.removeEventListener("visibilitychange", handleVisibility);
+  };
+}`,
+        },
+        keyTakeaway:
+          "Recursive setTimeout scheduling paired with Page Visibility pausing and HTTP 429 exponential backoff keeps mailbox sync snappy on slow mobile links without overwhelming ingress servers.",
+      },
     ],
   },
-].sort((a, b) => new Date(b.isoDate).getTime() - new Date(a.isoDate).getTime());
+];
 
+export const blogPosts: BlogPost[] = [...rawBlogPosts].sort(
+  (a, b) => new Date(b.isoDate).getTime() - new Date(a.isoDate).getTime(),
+);

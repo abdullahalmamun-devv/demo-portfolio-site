@@ -9,14 +9,63 @@
  * NOTE: keep the post list in sync with src/data/blogPosts.ts.
  */
 import { spawnSync } from "node:child_process";
-import { mkdirSync, writeFileSync, rmSync, existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 
 const FFMPEG = process.env.FFMPEG_PATH || "ffmpeg";
 const OUT_DIR = resolve(process.cwd(), "public/blog-images");
-const FONT_DIR = "C\\:/Windows/Fonts"; // ffmpeg fontconfig escaping for Windows drive paths
-const ARIAL = `${FONT_DIR}/arialbd.ttf`;
-const CONSOLA = `${FONT_DIR}/consolab.ttf`;
+
+const SANS_CANDIDATES = [
+  "C:/Windows/Fonts/arialbd.ttf",
+  "C:/Windows/Fonts/segoeuib.ttf",
+  "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+  "/System/Library/Fonts/Helvetica.ttc",
+  "/Library/Fonts/Arial Bold.ttf",
+  "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+  "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+  "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+  "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+];
+
+const MONO_CANDIDATES = [
+  "C:/Windows/Fonts/consolab.ttf",
+  "C:/Windows/Fonts/lucon.ttf",
+  "/System/Library/Fonts/Supplemental/Courier New Bold.ttf",
+  "/System/Library/Fonts/Menlo.ttc",
+  "/System/Library/Fonts/Monaco.ttf",
+  "/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
+  "/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf",
+  "/usr/share/fonts/TTF/DejaVuSansMono-Bold.ttf",
+  "/usr/share/fonts/truetype/noto/NotoSansMono-Bold.ttf",
+];
+
+function escapeFontPathForFfmpeg(fontPath) {
+  return fontPath.replace(/\\/g, "/").replace(/^([A-Za-z]):/, "$1\\:");
+}
+
+function resolveFont(envVarName, candidates) {
+  const envPath = process.env[envVarName];
+  if (envPath) {
+    if (existsSync(envPath)) {
+      return escapeFontPathForFfmpeg(envPath);
+    }
+    console.warn(`⚠ ${envVarName}="${envPath}" not found; probing system fonts.`);
+  }
+
+  for (const candidate of candidates) {
+    if (existsSync(candidate)) {
+      return escapeFontPathForFfmpeg(candidate);
+    }
+  }
+
+  console.warn(
+    `⚠ No system font matched for ${envVarName}; falling back to ffmpeg fontconfig default.`,
+  );
+  return null;
+}
+
+const FONT_SANS = resolveFont("FFMPEG_FONT_SANS", SANS_CANDIDATES);
+const FONT_MONO = resolveFont("FFMPEG_FONT_MONO", MONO_CANDIDATES);
 
 const BG = "0x0a0c10";
 const PANEL = "0x0f121a";
@@ -60,7 +109,7 @@ const POSTS = [
     eyebrow: "VENTURE & PRODUCT STRATEGY",
     accent: BLUE,
     lines: ["Eliminating the SaaS Tax", "Proprietary AI Automation", "vs Zapier & n8n Cloud"],
-    footer: "IAMABDULLAH.DEV / FIELD Notes".toUpperCase(),
+    footer: "IAMABDULLAH.DEV / FIELD NOTES",
   },
   {
     slug: "architecting-ultra-lightweight-disposable-email-platform-28kb",
@@ -78,14 +127,24 @@ const POSTS = [
   },
 ];
 
-function drawtext({ text, y, size, color, font = ARIAL, x = 90, extra = [] }) {
+function drawtext({
+  text,
+  y,
+  size,
+  color,
+  font = FONT_SANS,
+  fallbackFamily = "Sans",
+  x = 90,
+  extra = [],
+}) {
   const escaped = text
     .replace(/\\/g, "\\\\")
     .replace(/'/g, "\\\\u2019")
     .replace(/:/g, "\\:")
     .replace(/%/g, "\\%");
+  const fontArg = font ? `drawtext=fontfile='${font}'` : `drawtext=font='${fallbackFamily}'`;
   return [
-    "drawtext=fontfile='" + font + "'",
+    fontArg,
     `text='${escaped}'`,
     `fontcolor=${color}`,
     `fontsize=${size}`,
@@ -120,7 +179,8 @@ function generateCard(post, width, height, label) {
       y: baseY,
       size: eyebrowSize,
       color: post.accent,
-      font: CONSOLA,
+      font: FONT_MONO,
+      fallbackFamily: "Monospace",
     }),
     ...post.lines.map((line, i) =>
       drawtext({
@@ -135,7 +195,8 @@ function generateCard(post, width, height, label) {
       y: height - Math.round(64 * scale),
       size: footerSize,
       color: MUTED,
-      font: CONSOLA,
+      font: FONT_MONO,
+      fallbackFamily: "Monospace",
     }),
   ].join(",");
 

@@ -1,6 +1,18 @@
 import { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { Menu, X, ArrowUpRight, Github, Linkedin, Layers, BookOpen } from "lucide-react";
+import {
+  Menu,
+  X,
+  ArrowUpRight,
+  Github,
+  Linkedin,
+  Home,
+  Layers,
+  BookOpen,
+  Mail,
+} from "lucide-react";
+import { PixelMonogram } from "./PixelMonogram";
+import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
   { to: "/", label: "Overview" },
@@ -9,6 +21,13 @@ const links = [
   { to: "/skills", label: "Skills" },
   { to: "/tools", label: "Tools" },
   { to: "/blogs", label: "Articles" },
+] as const;
+
+const mobileDockLinks = [
+  { to: "/", label: "Home", icon: Home, exact: true },
+  { to: "/ventures", label: "Ventures", icon: Layers, exact: false },
+  { to: "/blogs", label: "Articles", icon: BookOpen, exact: false },
+  { to: "/contact", label: "Contact", icon: Mail, exact: false },
 ] as const;
 
 export function Nav() {
@@ -23,19 +42,20 @@ export function Nav() {
   }, [mobileMenuOpen]);
 
   useEffect(() => {
+    if (!mobileMenuOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMobileMenuOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, []);
+  }, [mobileMenuOpen]);
 
   return (
     <>
-      {/* Mobile Dark Backdrop Scrim */}
+      {/* Mobile Backdrop Scrim */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/85 backdrop-blur-sm md:hidden"
+          className="fixed inset-0 z-40 bg-black/50 dark:bg-black/75 backdrop-blur-sm md:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
@@ -43,31 +63,36 @@ export function Nav() {
 
       <header className="fixed top-0 inset-x-0 z-50">
         <div className="mx-auto max-w-6xl px-3 sm:px-6 pt-2.5 sm:pt-4">
-          <nav className="glass flex items-center justify-between rounded-xl px-3 py-2.5 sm:px-6 sm:py-3 shadow-[0_8px_30px_rgb(0,0,0,0.15)]">
-            {/* Logo / Brand */}
-            <Link to="/" className="flex items-center group shrink-0">
-              <div className="flex flex-col">
-                <span className="font-pixel text-xs sm:text-[13px] tracking-wider text-white transition-colors group-hover:text-emerald-400">
-                  Abdullah Al Mamun
-                </span>
-                <span className="hidden sm:block text-[10px] text-zinc-400 font-mono">
-                  Founder & Systems Architect
-                </span>
-              </div>
+          <nav
+            aria-label="Primary Navigation"
+            className="glass flex items-center justify-between rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5 shadow-xs"
+          >
+            {/* Brand */}
+            <Link to="/" className="flex items-center gap-2.5 group shrink-0">
+              <span className="h-8 w-8 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] flex items-center justify-center text-[var(--foreground)] transition-colors group-hover:border-[var(--border-strong)]">
+                <PixelMonogram size={20} />
+              </span>
+              <span className="font-display text-sm font-semibold tracking-tight text-[var(--foreground)] transition-opacity group-hover:opacity-80">
+                Abdullah Al Mamun
+              </span>
             </Link>
 
-            {/* Desktop Nav Links */}
-            <ul className="hidden md:flex items-center gap-1 border border-white/[0.06] bg-black/40 rounded-lg p-1">
+            {/* Desktop Nav Pills */}
+            <ul className="hidden md:flex items-center gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)]/80 p-1">
               {links.map((l) => (
                 <li key={l.to}>
                   <Link
                     to={l.to}
                     activeOptions={{ exact: l.to === "/" }}
-                    activeProps={{ className: "bg-white/[0.1] text-white font-medium shadow-sm" }}
-                    inactiveProps={{
-                      className: "text-zinc-400 hover:text-zinc-200 hover:bg-white/[0.03]",
+                    activeProps={{
+                      className:
+                        "bg-[var(--surface)] text-[var(--foreground)] font-medium shadow-xs border border-[var(--border)]",
                     }}
-                    className="rounded-md px-3 py-1.5 text-xs transition-all"
+                    inactiveProps={{
+                      className:
+                        "border border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
+                    }}
+                    className="inline-flex items-center whitespace-nowrap rounded-md px-2.5 py-1 text-xs transition-colors"
                   >
                     {l.label}
                   </Link>
@@ -76,50 +101,53 @@ export function Nav() {
             </ul>
 
             {/* Desktop Right Actions */}
-            <div className="hidden md:flex items-center gap-2.5">
+            <div className="hidden md:flex items-center gap-2">
+              <ThemeToggle />
               <a
                 href="https://github.com/abdullahalmamun-devv"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-300 transition-colors hover:text-white hover:border-white/20"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)]"
               >
-                <Github className="h-4 w-4" />
+                <Github className="h-4 w-4" strokeWidth={1.75} />
               </a>
               <a
                 href="https://www.linkedin.com/in/abdullah-al-mamun-b07295329/"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-300 transition-colors hover:text-white hover:border-white/20"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)]"
               >
-                <Linkedin className="h-4 w-4" />
+                <Linkedin className="h-4 w-4" strokeWidth={1.75} />
               </a>
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-1 rounded-lg bg-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-500 shadow-sm"
+                className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-xs font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
               >
                 Contact
-                <ArrowUpRight className="h-3.5 w-3.5 opacity-80" />
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
-            {/* Mobile Menu Button (Clean hamburger toggle without squished Contact button) */}
-            <div className="flex items-center md:hidden">
+            {/* Mobile Right Actions */}
+            <div className="flex items-center gap-2 md:hidden">
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 text-zinc-300 transition-colors hover:text-white"
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--foreground)] transition-colors hover:border-[var(--border-strong)]"
                 aria-label="Toggle Navigation Menu"
+                aria-expanded={mobileMenuOpen}
               >
                 {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
               </button>
             </div>
           </nav>
 
-          {/* Mobile Dropdown Menu: 100% Opaque Solid Card for Total Contrast & Readability */}
+          {/* Mobile Dropdown Menu (100% opaque surface) */}
           {mobileMenuOpen && (
-            <div className="relative z-50 mt-2 rounded-2xl border border-white/15 bg-[#0b0d12] p-3.5 sm:p-4 md:hidden shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] ring-1 ring-white/10 max-h-[calc(100vh-90px)] overflow-y-auto">
+            <div className="relative z-50 mt-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] p-3.5 sm:p-4 md:hidden shadow-[var(--card-shadow)] max-h-[calc(100vh-90px)] overflow-y-auto">
               <ul className="space-y-1.5">
                 {links.map((l) => (
                   <li key={l.to}>
@@ -129,28 +157,28 @@ export function Nav() {
                       activeOptions={{ exact: l.to === "/" }}
                       activeProps={{
                         className:
-                          "bg-blue-600/20 border-blue-500/40 text-white font-semibold shadow-sm",
+                          "bg-[var(--surface-subtle)] border-[var(--border-strong)] text-[var(--foreground)] font-semibold",
                       }}
                       inactiveProps={{
                         className:
-                          "bg-white/[0.03] border-white/[0.06] text-zinc-200 hover:bg-white/[0.08] hover:text-white",
+                          "bg-[var(--surface)] border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[var(--surface-subtle)] hover:text-[var(--foreground)]",
                       }}
-                      className="flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-sm transition-all"
+                      className="flex w-full items-center justify-between rounded-lg border px-3.5 py-2.5 text-sm transition-colors"
                     >
                       <span className="font-medium">{l.label}</span>
-                      <ArrowUpRight className="h-4 w-4 text-zinc-400" />
+                      <ArrowUpRight className="h-4 w-4 text-[var(--muted-foreground)]" />
                     </Link>
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-col gap-2">
+              <div className="mt-4 pt-3.5 border-t border-[var(--border)] flex flex-col gap-2">
                 <div className="grid grid-cols-2 gap-2">
                   <a
                     href="https://github.com/abdullahalmamun-devv"
                     target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] hover:text-white transition-colors"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] py-2.5 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--border-strong)]"
                   >
                     <Github className="h-4 w-4" />
                     GitHub
@@ -158,8 +186,8 @@ export function Nav() {
                   <a
                     href="https://www.linkedin.com/in/abdullah-al-mamun-b07295329/"
                     target="_blank"
-                    rel="noreferrer"
-                    className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] py-2.5 text-xs font-medium text-zinc-200 hover:bg-white/[0.08] hover:text-blue-400 transition-colors"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] py-2.5 text-xs font-medium text-[var(--foreground)] transition-colors hover:border-[var(--border-strong)]"
                   >
                     <Linkedin className="h-4 w-4" />
                     LinkedIn
@@ -168,7 +196,7 @@ export function Nav() {
                 <Link
                   to="/contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2.5 text-xs font-semibold text-white hover:bg-blue-500 transition-colors shadow-sm"
+                  className="flex items-center justify-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 py-2.5 text-xs font-semibold text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
                 >
                   Direct Contact / Hire Me
                   <ArrowUpRight className="h-4 w-4" />
@@ -179,75 +207,32 @@ export function Nav() {
         </div>
       </header>
 
-      {/* Mobile App Dock Navigation Bar (Docked design matching reference image with 3 items: Ventures | Elevated Contact | Blogs) */}
+      {/* Restrained 4-Column Mobile Bottom Navigation Bar */}
       {!mobileMenuOpen && (
-        <div className="fixed bottom-0 inset-x-0 z-40 md:hidden pointer-events-none">
-          <nav className="pointer-events-auto relative w-full border-t border-white/[0.1] bg-[#08090d]/95 backdrop-blur-2xl rounded-t-[26px] shadow-[0_-12px_40px_rgba(0,0,0,0.85)] px-4 pt-2.5 pb-[max(env(safe-area-inset-bottom),10px)]">
-            {/* Subtle top edge emerald/cyan ambient glow */}
-            <div className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-emerald-400/40 to-transparent" />
-
-            <div className="grid grid-cols-3 items-center justify-items-center relative max-w-sm mx-auto">
-              {/* 1. Ventures (Left) */}
-              <Link
-                to="/ventures"
-                activeProps={{ className: "text-emerald-400 font-semibold" }}
-                inactiveProps={{ className: "text-zinc-400 hover:text-zinc-200" }}
-                className="flex flex-col items-center justify-center py-1 transition-colors text-center gap-1 group w-full"
-              >
-                <Layers className="h-5 w-5 transition-transform group-hover:scale-110 group-active:scale-95" />
-                <span className="text-[11px] font-medium leading-none tracking-tight">
-                  Ventures
-                </span>
-              </Link>
-
-              {/* 2. CENTER: Elevated Glowing Chat Button (Contact) */}
-              <div className="flex flex-col items-center justify-center -mt-6">
-                <Link
-                  to="/contact"
-                  className="group relative flex flex-col items-center justify-center focus:outline-none"
-                  aria-label="Direct Contact"
-                >
-                  <div className="relative flex h-13 w-13 items-center justify-center rounded-2xl bg-gradient-to-b from-[#181d27] to-[#0a0c12] border border-emerald-500/50 shadow-[0_0_24px_rgba(16,185,129,0.5),0_0_48px_rgba(16,185,129,0.2)] ring-2 ring-emerald-400/60 transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_0_36px_rgba(16,185,129,0.75)] group-active:scale-95">
-                    {/* Inner ambient glow */}
-                    <div className="absolute inset-0 rounded-2xl bg-gradient-to-tr from-emerald-500/15 via-transparent to-white/10 pointer-events-none" />
-
-                    {/* Chat Bubble Icon with Smile from Reference Image */}
-                    <svg
-                      width="26"
-                      height="26"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      className="text-white relative z-10 transition-transform group-hover:scale-110"
-                    >
-                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                      <path d="M9 11c.7 1.3 1.8 2 3 2s2.3-.7 3-2" />
-                    </svg>
-
-                    {/* Online indicator dot */}
-                    <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                      <span className="rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-                    </span>
-                  </div>
-                  <span className="mt-1 text-[10px] font-semibold text-zinc-300 tracking-wider transition-colors group-hover:text-emerald-400">
-                    Contact
-                  </span>
-                </Link>
-              </div>
-
-              {/* 3. Blogs (Right) */}
-              <Link
-                to="/blogs"
-                activeProps={{ className: "text-emerald-400 font-semibold" }}
-                inactiveProps={{ className: "text-zinc-400 hover:text-zinc-200" }}
-                className="flex flex-col items-center justify-center py-1 transition-colors text-center gap-1 group w-full"
-              >
-                <BookOpen className="h-5 w-5 transition-transform group-hover:scale-110 group-active:scale-95" />
-                <span className="text-[11px] font-medium leading-none tracking-tight">Articles</span>
-              </Link>
+        <div className="fixed bottom-0 inset-x-0 z-40 md:hidden">
+          <nav
+            aria-label="Mobile Bottom Navigation"
+            className="w-full border-t border-[var(--border)] bg-[var(--surface)]/95 backdrop-blur-xl px-2 pt-2 pb-[max(env(safe-area-inset-bottom),8px)]"
+          >
+            <div className="grid grid-cols-4 items-center max-w-md mx-auto">
+              {mobileDockLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    activeOptions={{ exact: item.exact }}
+                    activeProps={{ className: "text-[var(--foreground)] font-medium" }}
+                    inactiveProps={{
+                      className: "text-[var(--muted-foreground)] hover:text-[var(--foreground)]",
+                    }}
+                    className="flex flex-col items-center justify-center gap-1 py-1.5 transition-colors text-center"
+                  >
+                    <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                    <span className="text-[11px] leading-none tracking-tight">{item.label}</span>
+                  </Link>
+                );
+              })}
             </div>
           </nav>
         </div>

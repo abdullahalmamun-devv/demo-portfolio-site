@@ -1,0 +1,70 @@
+{
+  "name": "Abdullah Al Mamun — Developer Portfolio & Rectify Studio",
+  "short_name": "iamabdullah",
+  "description": "Full-stack developer portfolio of Abdullah Al Mamun featuring Rectify — a 100% browser-local document scanner and multi-page PDF studio.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#111110",
+  "lang": "en-US",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon_site_match_1024.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Rectify Document Scanner",
+      "short_name": "Rectify",
+      "description": "100% browser-local document scanner, PDF builder & size optimizer",
+      "url": "/tools/rectify",
+      "icons": [
+        {
+          "src": "/apple-touch-icon.png",
+          "sizes": "180x180",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tools",
+      "short_name": "Tools",
+      "description": "Open-source developer utilities and browser tools",
+      "url": "/tools",
+      "icons": [
+        {
+          "src": "/apple-touch-icon.png",
+          "sizes": "180x180",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Technical Blog",
+      "short_name": "Blog",
+      "description": "Systems architecture notes, post-mortems and guides",
+      "url": "/blogs",
+      "icons": [
+        {
+          "src": "/apple-touch-icon.png",
+          "sizes": "180x180",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

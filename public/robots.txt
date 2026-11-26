@@ -1,8 +1,36 @@
 # robots.txt — iamabdullah.dev
-# Last updated: September 2026
-# AI search crawlers are ALLOWED (strategic decision — see docs/seo/01-technical-audit.md).
-# Search + AI-search discovery: OAI-SearchBot (ChatGPT Search), PerplexityBot,
-# ClaudeBot, Google-Extended (AI Overviews grounding) all inherit from "*" below.
+# Multi-engine search & generative AI search discovery enabled.
+# LLMs-Txt: https://iamabdullah.dev/llms.txt
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
 
 User-agent: *
 Allow: /

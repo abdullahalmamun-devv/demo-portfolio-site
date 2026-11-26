@@ -6,3 +6,8 @@ pnpm-lock.yaml
 package-lock.json
 bun.lock
 routeTree.gen.ts
+public/scanic-ml
+src/lib/document-scanner/vendor
+packages/rectify-sdk/dist
+packages/rectify-sdk/assets
+packages/rectify-sdk/src/core/vendor

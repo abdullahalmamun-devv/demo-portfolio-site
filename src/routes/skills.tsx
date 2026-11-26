@@ -2,6 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "../components/SectionHeader";
 import { Reveal } from "../components/Reveal";
+import { PixelCorners } from "../components/PixelMonogram";
+import { SkillsSkeleton } from "../components/PageSkeletons";
+import { absUrl } from "../lib/seo";
 
 export const Route = createFileRoute("/skills")({
   head: () => ({
@@ -18,9 +21,9 @@ export const Route = createFileRoute("/skills")({
         content:
           "A disciplined, battle-tested technology stack with automated testing, Linux hardening, and observability.",
       },
-      { property: "og:url", content: "https://iamabdullah.dev/skills" },
+      { property: "og:url", content: absUrl("/skills") },
       { property: "og:locale", content: "en_US" },
-      { property: "og:image", content: "https://iamabdullah.dev/og-image.png" },
+      { property: "og:image", content: absUrl("/og-image.png") },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "Technical Stack & Capabilities — Abdullah Al Mamun" },
@@ -31,9 +34,9 @@ export const Route = createFileRoute("/skills")({
         content:
           "A disciplined, battle-tested technology stack with automated testing, Linux hardening, and observability.",
       },
-      { name: "twitter:image", content: "https://iamabdullah.dev/og-image.png" },
+      { name: "twitter:image", content: absUrl("/og-image.png") },
     ],
-    links: [{ rel: "canonical", href: "https://iamabdullah.dev/skills" }],
+    links: [{ rel: "canonical", href: absUrl("/skills") }],
     scripts: [
       {
         type: "application/ld+json",
@@ -41,25 +44,27 @@ export const Route = createFileRoute("/skills")({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: "https://iamabdullah.dev/" },
+            { "@type": "ListItem", position: 1, name: "Home", item: absUrl("/") },
             {
               "@type": "ListItem",
               position: 2,
               name: "Skills",
-              item: "https://iamabdullah.dev/skills",
+              item: absUrl("/skills"),
             },
           ],
         }),
       },
     ],
   }),
+  pendingComponent: SkillsSkeleton,
   component: SkillsPage,
 });
 
 const skillGroups = [
   {
     category: "Backend & Systems Engineering",
-    description: "Resilient microservices, idempotent transaction handlers, and background workers.",
+    description:
+      "Resilient microservices, idempotent transaction handlers, and background workers.",
     skills: [
       {
         name: "Node.js, TypeScript & Python",
@@ -90,7 +95,11 @@ const skillGroups = [
         role: "High-performance <30KB web utilities (Vite 8) delivering instant cold loads without runtime weight",
       },
     ],
-    caseStudy: { to: "/case-studies", hash: "tempmail-open-source", label: "28KB Ingress Platform" },
+    caseStudy: {
+      to: "/case-studies",
+      hash: "tempmail-open-source",
+      label: "28KB Ingress Platform",
+    },
     fieldNote: {
       slug: "architecting-ultra-lightweight-disposable-email-platform-28kb",
       label: "28KB Email Engine",
@@ -98,7 +107,8 @@ const skillGroups = [
   },
   {
     category: "VPC Security, Firewalls & Payment Proxy",
-    description: "Air-gapped database environments, strict firewall rules, and hardened payment proxies.",
+    description:
+      "Air-gapped database environments, strict firewall rules, and hardened payment proxies.",
     skills: [
       {
         name: "Private VPC DB Isolation",
@@ -125,7 +135,11 @@ const skillGroups = [
         role: "Strict CPU/RAM container limits preventing rogue processes from freezing host servers",
       },
     ],
-    caseStudy: { to: "/case-studies", hash: "cve-react2shell-postmortem", label: "React2Shell Incident" },
+    caseStudy: {
+      to: "/case-studies",
+      hash: "cve-react2shell-postmortem",
+      label: "React2Shell Incident",
+    },
     fieldNote: {
       slug: "air-gapping-mongodb-production-ufw-payment-proxy",
       label: "Air-Gapping MongoDB",
@@ -133,7 +147,8 @@ const skillGroups = [
   },
   {
     category: "Marketing Engineering & Server-Side Tracking",
-    description: "Bypassing browser ad-blockers and iOS ATT restrictions for 100% conversion attribution.",
+    description:
+      "Bypassing browser ad-blockers and iOS ATT restrictions for 100% conversion attribution.",
     skills: [
       {
         name: "Server-Side GTM (sGTM)",
@@ -164,7 +179,8 @@ const skillGroups = [
   },
   {
     category: "AI, Python & Enterprise Automation",
-    description: "Python automation daemons, Telegram bots, browser scraping, and self-hosted microservices.",
+    description:
+      "Python automation daemons, Telegram bots, browser scraping, and self-hosted microservices.",
     skills: [
       {
         name: "Python Automation & Telegram Bots",
@@ -238,7 +254,8 @@ const skillGroups = [
   },
   {
     category: "Automated Testing & Reliability Harness",
-    description: "Financial ledger correctness, continuous integration gates, and zero-regression deployments.",
+    description:
+      "Financial ledger correctness, continuous integration gates, and zero-regression deployments.",
     skills: [
       {
         name: "Vitest & Jest",
@@ -266,6 +283,10 @@ const skillGroups = [
       hash: "monetrix-vpc-proxy",
       label: "Idempotent Payment Testing",
     },
+    fieldNote: {
+      slug: "air-gapping-mongodb-production-ufw-payment-proxy",
+      label: "Payment Proxy Hardening",
+    },
   },
 ];
 
@@ -280,25 +301,29 @@ function SkillsPage() {
 
       {/* Grid of Skill Categories */}
       <div className="mt-8 sm:mt-12 grid gap-6 sm:gap-8 lg:grid-cols-2">
-        {skillGroups.map((group) => (
-          <Reveal key={group.category}>
-            <div className="rounded-2xl border border-white/[0.08] bg-[#0c0e14]/70 p-6 sm:p-7 flex flex-col justify-between hover:border-white/15 transition-all shadow-xl h-full">
+        {skillGroups.map((group, idx) => (
+          <Reveal key={group.category} delay={Math.min(idx * 0.05, 0.2)}>
+            <div className="paper-card relative rounded-2xl p-6 sm:p-7 flex flex-col justify-between hover:border-[var(--border-strong)] transition-colors h-full">
               <div>
                 <div>
-                  <h2 className="text-lg font-bold tracking-tight text-white">{group.category}</h2>
-                  <p className="mt-1 text-xs text-zinc-400 leading-relaxed">{group.description}</p>
+                  <h2 className="text-lg font-bold tracking-tight text-[var(--foreground)]">
+                    {group.category}
+                  </h2>
+                  <p className="mt-1 text-xs text-[var(--muted-foreground)] leading-relaxed">
+                    {group.description}
+                  </p>
                 </div>
 
-                <div className="mt-5 divide-y divide-white/[0.06] border-y border-white/[0.06]">
+                <div className="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
                   {group.skills.map((skill) => (
                     <div
                       key={skill.name}
                       className="py-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 group"
                     >
-                      <span className="font-mono text-xs font-semibold text-white shrink-0 group-hover:text-blue-300 transition-colors">
+                      <span className="font-mono text-xs font-semibold text-[var(--foreground)] shrink-0 group-hover:text-[var(--accent-blue)] transition-colors">
                         {skill.name}
                       </span>
-                      <span className="text-xs text-zinc-400 sm:text-right leading-relaxed sm:max-w-[280px]">
+                      <span className="text-xs text-[var(--muted-foreground)] sm:text-right leading-relaxed sm:max-w-[280px]">
                         {skill.role}
                       </span>
                     </div>
@@ -308,25 +333,25 @@ function SkillsPage() {
 
               {/* Contextual Case Study & Field Note Links */}
               {(group.caseStudy || group.fieldNote) && (
-                <div className="mt-5 pt-3.5 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+                <div className="mt-5 pt-3.5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
                   {group.caseStudy && (
                     <Link
                       to={group.caseStudy.to}
                       hash={group.caseStudy.hash}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] text-zinc-400 hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
                     >
                       <span>Case Study: {group.caseStudy.label}</span>
-                      <ArrowUpRight className="h-3 w-3" />
+                      <ArrowUpRight className="h-3 w-3" aria-hidden />
                     </Link>
                   )}
                   {group.fieldNote && (
                     <Link
                       to="/blogs/$slug"
                       params={{ slug: group.fieldNote.slug }}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] text-blue-400 hover:text-blue-300 transition-colors"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] text-[var(--accent-blue)] hover:underline underline-offset-4 transition-colors"
                     >
                       <span>Field Note: {group.fieldNote.label}</span>
-                      <ArrowRight className="h-3 w-3" />
+                      <ArrowRight className="h-3 w-3" aria-hidden />
                     </Link>
                   )}
                 </div>
@@ -338,18 +363,20 @@ function SkillsPage() {
 
       {/* PRODUCTION ENGINEERING DISCIPLINE STANDARDS */}
       <Reveal className="mt-12 sm:mt-16">
-        <div className="rounded-2xl border border-white/[0.08] bg-[#0c0e14]/70 p-6 sm:p-8 shadow-xl">
+        <div className="paper-card relative rounded-2xl p-6 sm:p-8">
+          <PixelCorners inset="10px" />
           <div className="flex items-center gap-2">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--status-live)]" aria-hidden />
+            <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--status-emerald)]">
               Standard Operating Procedure
             </span>
           </div>
-          <h3 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-white">
+          <h2 className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
             Production Quality Standards on Every Deployment
-          </h3>
-          <p className="mt-1.5 text-xs sm:text-sm text-zinc-400">
-            Before any service is labeled operational, it must pass these non-negotiable architectural gates:
+          </h2>
+          <p className="mt-1.5 text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Before any service is labeled operational, it must pass these non-negotiable
+            architectural gates:
           </p>
 
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -381,11 +408,17 @@ function SkillsPage() {
             ].map((check, index) => (
               <div
                 key={check.title}
-                className="rounded-xl border border-white/[0.05] bg-black/40 p-4 transition-colors hover:border-white/10"
+                className="rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 transition-colors hover:border-[var(--border-strong)]"
               >
-                <div className="font-mono text-[11px] text-zinc-500">0{index + 1}</div>
-                <div className="mt-1 text-sm font-semibold text-white">{check.title}</div>
-                <p className="mt-1.5 text-xs text-zinc-400 leading-relaxed">{check.desc}</p>
+                <div className="font-mono text-[11px] text-[var(--muted-foreground)]">
+                  0{index + 1}
+                </div>
+                <div className="mt-1 text-sm font-semibold text-[var(--foreground)]">
+                  {check.title}
+                </div>
+                <p className="mt-1.5 text-xs text-[var(--muted-foreground)] leading-relaxed">
+                  {check.desc}
+                </p>
               </div>
             ))}
           </div>

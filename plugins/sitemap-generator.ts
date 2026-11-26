@@ -6,7 +6,7 @@
  * had to be hand-edited and went stale). Runs on `vite build` and `vite dev`
  * startup; output goes to dist/public-equivalent via public/ (served statically).
  */
-import { writeFileSync, existsSync, unlinkSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Plugin } from "vite";
 import { blogPosts } from "../src/data/blogPosts";
@@ -17,28 +17,30 @@ interface StaticRoute {
   changefreq: string;
   priority: string;
   lastmod?: string;
+  useLatestPostDate?: boolean;
 }
 
 const STATIC_ROUTES: StaticRoute[] = [
-  { path: "/", changefreq: "weekly", priority: "1.0", lastmod: "2026-09-28" },
-  { path: "/ventures", changefreq: "monthly", priority: "0.8", lastmod: "2025-09-18" },
-  { path: "/case-studies", changefreq: "monthly", priority: "0.8", lastmod: "2025-09-18" },
-  { path: "/skills", changefreq: "monthly", priority: "0.7", lastmod: "2025-09-18" },
-  { path: "/tools", changefreq: "monthly", priority: "0.8", lastmod: "2026-09-29" },
-  { path: "/blogs", changefreq: "weekly", priority: "0.9" }, // Dynamically calculated from latest blog post
-  { path: "/contact", changefreq: "yearly", priority: "0.6", lastmod: "2025-06-01" },
+  { path: "/", changefreq: "weekly", priority: "1.0" },
+  { path: "/ventures", changefreq: "monthly", priority: "0.8" },
+  { path: "/case-studies", changefreq: "monthly", priority: "0.8" },
+  { path: "/skills", changefreq: "monthly", priority: "0.7" },
+  { path: "/tools", changefreq: "monthly", priority: "0.8" },
+  { path: "/tools/rectify", changefreq: "monthly", priority: "0.9" },
+  { path: "/tools/rectify/docs", changefreq: "monthly", priority: "0.8" },
+  { path: "/blogs", changefreq: "weekly", priority: "0.9", useLatestPostDate: true },
+  { path: "/contact", changefreq: "yearly", priority: "0.6" },
 ];
 
 function buildSitemap(): string {
+  const buildDate = new Date().toISOString().slice(0, 10);
   const latestPostDate =
-    blogPosts.length > 0
-      ? postLastmod(blogPosts[0].isoDate, blogPosts[0].dateModified)
-      : "2025-09-18";
+    blogPosts.length > 0 ? postLastmod(blogPosts[0].isoDate, blogPosts[0].dateModified) : buildDate;
 
   const staticUrls = STATIC_ROUTES.map(
     (r) => `  <url>
     <loc>${SITE_URL}${r.path === "/" ? "/" : r.path}</loc>
-    <lastmod>${r.lastmod ?? latestPostDate}</lastmod>
+    <lastmod>${r.lastmod ?? (r.useLatestPostDate ? latestPostDate : buildDate)}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`,
@@ -94,12 +96,4 @@ export function sitemapGeneratorDev(): Plugin {
       server.config.logger.info(`[sitemap] dev: ${blogPosts.length + STATIC_ROUTES.length} URLs`);
     },
   };
-}
-
-/** Ensure a stale committed sitemap doesn't shadow the generated one. */
-export function removeStaleSitemap(): void {
-  // Kept for future use; generation overwrites the file deterministically.
-  if (existsSync(resolve(process.cwd(), "sitemap.xml.bak"))) {
-    unlinkSync(resolve(process.cwd(), "sitemap.xml.bak"));
-  }
 }

@@ -1,8 +1,9 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ExternalLink } from "lucide-react";
-import { Reveal } from "../components/Reveal";
-import { TechChip } from "../components/TechChip";
-import { blogPosts } from "../data/blogPosts";
+import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { PixelCorners, PixelMonogram } from "../components/PixelMonogram";
+import { PixelGridCanvas } from "../components/PixelGridCanvas";
+import { ThemeToggle } from "../components/ThemeToggle";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,7 +35,10 @@ export const Route = createFileRoute("/")({
         content: "Abdullah Al Mamun — Senior Node.js & Full-Stack Developer for Hire",
       },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Abdullah Al Mamun — Senior Node.js & Full-Stack Developer for Hire" },
+      {
+        name: "twitter:title",
+        content: "Abdullah Al Mamun — Senior Node.js & Full-Stack Developer for Hire",
+      },
       {
         name: "twitter:description",
         content:
@@ -55,7 +59,8 @@ export const Route = createFileRoute("/")({
               name: "Abdullah Al Mamun",
               url: "https://iamabdullah.dev",
               jobTitle: "Senior Full-Stack Developer & Tech Founder",
-              description: "Senior full-stack engineer & founder of 4 live platforms. Specializing in Node.js/Next.js architecture, server-side tracking, payment systems & AI automation.",
+              description:
+                "Senior full-stack engineer & founder of 4 live platforms. Specializing in Node.js/Next.js architecture, server-side tracking, payment systems & AI automation.",
               image: "https://iamabdullah.dev/icon_site_match_1024.png",
               sameAs: [
                 "https://github.com/abdullahalmamun-devv",
@@ -74,8 +79,13 @@ export const Route = createFileRoute("/")({
                 item: {
                   "@type": "Service",
                   name: "Full-Stack Web Development",
-                  description: "Production-grade Node.js, Next.js, and React application architecture with Redis caching, MongoDB optimization, and Docker containerization.",
-                  provider: { "@type": "Person", name: "Abdullah Al Mamun", url: "https://iamabdullah.dev" },
+                  description:
+                    "Production-grade Node.js, Next.js, and React application architecture with Redis caching, MongoDB optimization, and Docker containerization.",
+                  provider: {
+                    "@type": "Person",
+                    name: "Abdullah Al Mamun",
+                    url: "https://iamabdullah.dev",
+                  },
                   serviceType: "Web Development",
                 },
               },
@@ -85,8 +95,13 @@ export const Route = createFileRoute("/")({
                 item: {
                   "@type": "Service",
                   name: "Server-Side Tracking & Analytics",
-                  description: "Meta CAPI, sGTM, and GA4 server-side implementation with event deduplication and ad-blocker bypass for accurate e-commerce attribution.",
-                  provider: { "@type": "Person", name: "Abdullah Al Mamun", url: "https://iamabdullah.dev" },
+                  description:
+                    "Meta CAPI, sGTM, and GA4 server-side implementation with event deduplication and ad-blocker bypass for accurate e-commerce attribution.",
+                  provider: {
+                    "@type": "Person",
+                    name: "Abdullah Al Mamun",
+                    url: "https://iamabdullah.dev",
+                  },
                   serviceType: "Marketing Technology",
                 },
               },
@@ -96,8 +111,13 @@ export const Route = createFileRoute("/")({
                 item: {
                   "@type": "Service",
                   name: "Enterprise AI & Python Automation",
-                  description: "Python automation engines, Telegram bots, headless browser automation (Playwright/Selenium), custom omnichannel AI chatbots, and self-hosted n8n deployments.",
-                  provider: { "@type": "Person", name: "Abdullah Al Mamun", url: "https://iamabdullah.dev" },
+                  description:
+                    "Python automation engines, Telegram bots, headless browser automation (Playwright/Selenium), custom omnichannel AI chatbots, and self-hosted n8n deployments.",
+                  provider: {
+                    "@type": "Person",
+                    name: "Abdullah Al Mamun",
+                    url: "https://iamabdullah.dev",
+                  },
                   serviceType: "AI & Automation",
                 },
               },
@@ -107,8 +127,13 @@ export const Route = createFileRoute("/")({
                 item: {
                   "@type": "Service",
                   name: "VPS Security & Infrastructure Hardening",
-                  description: "Linux server hardening, UFW firewall configuration, MongoDB air-gapping, incident response, and Docker container isolation.",
-                  provider: { "@type": "Person", name: "Abdullah Al Mamun", url: "https://iamabdullah.dev" },
+                  description:
+                    "Linux server hardening, UFW firewall configuration, MongoDB air-gapping, incident response, and Docker container isolation.",
+                  provider: {
+                    "@type": "Person",
+                    name: "Abdullah Al Mamun",
+                    url: "https://iamabdullah.dev",
+                  },
                   serviceType: "DevOps & Security",
                 },
               },
@@ -118,8 +143,13 @@ export const Route = createFileRoute("/")({
                 item: {
                   "@type": "Service",
                   name: "Payment Gateway Integration",
-                  description: "Multi-rail FinTech payment systems with Stripe, SSLCommerz, EPS, bKash, Nagad, UddoktaPay, and international card processing with HMAC webhook verification.",
-                  provider: { "@type": "Person", name: "Abdullah Al Mamun", url: "https://iamabdullah.dev" },
+                  description:
+                    "Multi-rail FinTech payment systems with Stripe, SSLCommerz, EPS, bKash, Nagad, UddoktaPay, and international card processing with HMAC webhook verification.",
+                  provider: {
+                    "@type": "Person",
+                    name: "Abdullah Al Mamun",
+                    url: "https://iamabdullah.dev",
+                  },
                   serviceType: "FinTech Development",
                 },
               },
@@ -139,313 +169,233 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+const bioLinkClass =
+  "text-[var(--foreground)] font-medium underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--foreground)] transition-colors";
+
+const secondaryNavLinks = [
+  { to: "/ventures", label: "Ventures" },
+  { to: "/case-studies", label: "Case Studies" },
+  { to: "/blogs", label: "Articles" },
+  { to: "/tools", label: "Tools" },
+  { to: "/skills", label: "Skills" },
+] as const;
+
+const socialLinkClass =
+  "flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)]/60 text-[var(--muted-foreground)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--foreground)]";
+
+const ETHIC_TEXT = "Zero bloat · Full ownership · Ship what survives production";
+
+function EthicTypewriter({ text }: { text: string }) {
+  const [charCount, setCharCount] = useState(text.length);
+  const [showCaret, setShowCaret] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    setCharCount(0);
+    setShowCaret(true);
+
+    let intervalId: number | undefined;
+    const startTimer = window.setTimeout(() => {
+      let current = 0;
+      intervalId = window.setInterval(() => {
+        current += 1;
+        setCharCount(current);
+        if (current >= text.length) {
+          window.clearInterval(intervalId);
+          setShowCaret(false);
+        }
+      }, 11);
+    }, 280);
+
+    return () => {
+      window.clearTimeout(startTimer);
+      if (intervalId !== undefined) {
+        window.clearInterval(intervalId);
+      }
+    };
+  }, [text]);
+
+  return (
+    <span className="relative inline-block text-[var(--foreground)]">
+      <span className="invisible select-none" aria-hidden="true">
+        {text}
+      </span>
+      <span className="absolute inset-0">
+        {text.slice(0, charCount)}
+        <span aria-hidden="true" className="relative inline-block h-[12px] w-0 align-[-1.5px]">
+          <span
+            className={`absolute left-[2px] top-0 h-[12px] w-[2px] bg-[var(--accent-blue)] transition-opacity duration-200 ${
+              showCaret ? "opacity-100" : "opacity-0"
+            }`}
+          />
+        </span>
+      </span>
+    </span>
+  );
+}
+
 function HomePage() {
   return (
-    <div className="relative">
-      {/* HERO SECTION */}
-      <section className="relative overflow-hidden pt-4 pb-6 sm:pt-10 sm:pb-10 border-b border-white/[0.06]">
+    <div className="relative min-h-[100dvh] flex flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+      <PixelGridCanvas />
+
+      <article className="paper-card relative z-10 w-full max-w-[760px] rounded-2xl px-6 py-7 sm:px-11 sm:py-9 transition-colors">
+        <PixelCorners inset="12px" />
+
+        {/* Row 1 — Identity & Theme Toggle */}
         <div
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_80%_60%_at_50%_-15%,rgba(59,130,246,0.14),transparent_70%)]"
-          aria-hidden
-        />
-
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <Reveal>
-            <h1 className="max-w-4xl text-2xl font-extrabold tracking-tight text-white sm:text-4xl lg:text-5xl leading-tight sm:leading-[1.15]">
-              Senior Full-Stack Engineer &amp; Systems Architect.
-            </h1>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <p className="mt-3 sm:mt-4 max-w-3xl text-xs sm:text-sm md:text-base text-zinc-300 leading-relaxed">
-              I am{" "}
-              <strong className="font-pixel text-[13px] sm:text-sm font-normal tracking-wider text-white">
+          className="ink-unfold flex items-start justify-between gap-4"
+          style={{ animationDelay: "0ms" }}
+        >
+          <div className="flex items-center gap-4 min-w-0">
+            <div className="h-14 w-14 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] flex items-center justify-center text-[var(--foreground)] shrink-0">
+              <PixelMonogram size={30} />
+            </div>
+            <div className="min-w-0">
+              <h1 className="font-display text-xl sm:text-2xl font-semibold tracking-tight text-[var(--foreground)] leading-snug">
                 Abdullah Al Mamun
-              </strong>{" "}
-              — CEO &amp; Founder of{" "}
-              <a
-                href="https://subsdrop.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-blue-400 hover:underline font-medium"
-              >
-                SubsDrop
-              </a>
-              , Co-Founder of{" "}
-              <a
-                href="https://quickmation.online"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-purple-400 hover:underline font-medium"
-              >
-                QuickMation
-              </a>
-              , and Operator at{" "}
-              <a
-                href="https://www.protrainerit.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-emerald-400 hover:underline font-medium"
-              >
-                Pro Trainer IT
-              </a>
-              . I architect battle-hardened Node.js &amp; Python backend infrastructure, multi-tier Redis
-              caching, FinTech payment reconciliation (Stripe, SSLCommerz, EPS, MFS), Telegram &amp; browser automation, and custom enterprise AI engines.
-            </p>
-          </Reveal>
+              </h1>
+              <p className="font-mono text-xs sm:text-[13px] text-[var(--muted-foreground)] mt-0.5">
+                Systems Architect &amp; Founder
+              </p>
+            </div>
+          </div>
+          <ThemeToggle className="h-9 w-9 shrink-0" />
         </div>
-      </section>
 
-      {/* 4 LIVE PLATFORMS SHOWCASE */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-10 border-b border-white/[0.06]">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Live Platforms I Architected &amp; Operate
-            </h2>
-            <p className="mt-1 text-zinc-400 max-w-xl text-xs sm:text-sm">
-              Real companies with real domains, live traffic, active users, and integrated revenue
-              models.
-            </p>
+        {/* Row 2 — Live Status Micro-Line */}
+        <div className="ink-unfold mt-6 flex items-center gap-2" style={{ animationDelay: "90ms" }}>
+          <span
+            className="h-2 w-2 rounded-full bg-[var(--status-live)] shrink-0"
+            aria-hidden="true"
+          />
+          <span className="font-mono text-xs text-[var(--muted-foreground)] tabular-nums">
+            Dhaka, UTC+6 · Operating 4 live platforms
+          </span>
+        </div>
+
+        {/* Row 3 — Crisp Editorial Bio */}
+        <p
+          className="ink-unfold mt-4 text-sm sm:text-[15.5px] leading-[1.7] text-[var(--foreground-secondary)]"
+          style={{ animationDelay: "170ms" }}
+        >
+          I architect resilient Node.js &amp; Python backends, multi-tier Redis systems, payment
+          rails, and custom AI automation. Founder of{" "}
+          <a
+            href="https://subsdrop.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={bioLinkClass}
+          >
+            SubsDrop
+          </a>
+          , co-founder of{" "}
+          <a
+            href="https://quickmation.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={bioLinkClass}
+          >
+            QuickMation
+          </a>
+          , and builder of{" "}
+          <a
+            href="https://www.protrainerit.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={bioLinkClass}
+          >
+            Pro Trainer IT
+          </a>{" "}
+          &amp;{" "}
+          <a
+            href="https://www.monetrix.shop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={bioLinkClass}
+          >
+            MoneTrix
+          </a>
+          .
+        </p>
+
+        {/* Row 4 — Work Ethic Strip */}
+        <div
+          className="ink-unfold mt-5 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] px-4 py-3 font-mono text-xs flex flex-wrap items-center gap-x-3 gap-y-1"
+          style={{ animationDelay: "250ms" }}
+        >
+          <span className="text-[var(--muted-foreground)] shrink-0">ETHIC //</span>
+          <EthicTypewriter text={ETHIC_TEXT} />
+        </div>
+
+        {/* Row 5 — Clean Navigation Buttons */}
+        <nav
+          aria-label="Primary Sections"
+          className="ink-unfold border-t border-[var(--border)] mt-6 pt-5 flex flex-wrap items-center justify-between gap-2.5"
+          style={{ animationDelay: "340ms" }}
+        >
+          <div className="flex flex-wrap items-center gap-2">
+            {secondaryNavLinks.map((item) => (
+              <Link
+                key={item.to}
+                to={item.to}
+                className="inline-flex items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] px-3.5 py-2 text-xs sm:text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--border-strong)] hover:bg-[var(--surface)] transition-colors"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
           <Link
-            to="/ventures"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-blue-400 hover:text-blue-300"
+            to="/contact"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-[var(--primary)] bg-[var(--primary)] px-4 py-2 text-xs sm:text-[13px] font-semibold text-[var(--primary-foreground)] hover:opacity-90 transition-opacity"
           >
-            Explore all 4 ventures <ArrowRight className="h-3.5 w-3.5" />
+            Contact
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
           </Link>
-        </div>
+        </nav>
 
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          {/* SubsDrop */}
-          <div className="rounded-xl border border-white/10 bg-[#111318] p-5 sm:p-6 flex flex-col justify-between hover:border-white/20 transition-all shadow-lg">
-            <div>
-              <div>
-                <h3 className="text-lg font-bold text-white">SubsDrop</h3>
-                <p className="text-xs text-zinc-400 mt-0.5">Founder &amp; Chief Executive Officer</p>
-              </div>
-              <p className="mt-3 text-xs text-zinc-300 leading-relaxed">
-                Bangladesh’s #1 digital subscription marketplace offering 25+ premium tools (Canva
-                Pro, ChatGPT Plus, Grammarly). Ecosystem includes media.subsdrop.com CDN, Live TV
-                streaming (tv.subsdrop.com), and disposable email utility
-                (temp.subsdrop.com) with automated credential delivery and multi-rail payments.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                <TechChip>Next.js 15</TechChip>
-                <TechChip>ioredis</TechChip>
-                <TechChip>MongoDB</TechChip>
-                <TechChip>WebSockets</TechChip>
-                <TechChip>Cloudflare R2</TechChip>
-              </div>
-            </div>
-            <div className="mt-5 pt-3.5 border-t border-white/[0.08] flex items-center justify-between">
-              <span className="font-mono text-xs text-zinc-400">subsdrop.com</span>
-              <div className="flex items-center gap-3">
-                <a
-                  href="https://temp.subsdrop.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-mono text-xs text-zinc-400 hover:text-white"
-                >
-                  tempmail
-                </a>
-                <span className="text-zinc-700">|</span>
-                <a
-                  href="https://subsdrop.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-blue-400 hover:text-blue-300"
-                >
-                  Visit Platform <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* QuickMation */}
-          <div className="rounded-xl border border-white/10 bg-[#111318] p-5 sm:p-6 flex flex-col justify-between hover:border-white/20 transition-all shadow-lg">
-            <div>
-              <div>
-                <h3 className="text-lg font-bold text-white">QuickMation</h3>
-                <p className="text-xs text-zinc-400 mt-0.5">Co-Founder &amp; Automation Architect</p>
-              </div>
-              <p className="mt-3 text-xs text-zinc-300 leading-relaxed">
-                Enterprise AI &amp; Automation Agency. Delivering custom AI chatbots (FB Messenger,
-                Instagram DM, TikTok, Web), custom messaging systems, and standalone enterprise
-                software. Built on custom proprietary automation engines to eliminate high SaaS
-                vendor fees like n8n and Zapier.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                <TechChip>Next.js 16</TechChip>
-                <TechChip>Prisma + PG</TechChip>
-                <TechChip>Custom AI Bots</TechChip>
-                <TechChip>n8n Custom</TechChip>
-              </div>
-            </div>
-            <div className="mt-5 pt-3.5 border-t border-white/[0.08] flex items-center justify-between">
-              <span className="font-mono text-xs text-zinc-400">quickmation.online</span>
-              <a
-                href="https://quickmation.online"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-purple-400 hover:text-purple-300"
-              >
-                Visit Agency <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
-          </div>
-
-          {/* Pro Trainer IT */}
-          <div className="rounded-xl border border-white/10 bg-[#111318] p-5 sm:p-6 flex flex-col justify-between hover:border-white/20 transition-all shadow-lg">
-            <div>
-              <div>
-                <h3 className="text-lg font-bold text-white">Pro Trainer IT</h3>
-                <p className="text-xs text-zinc-400 mt-0.5">Operator &amp; Scaling Strategist</p>
-              </div>
-              <p className="mt-3 text-xs text-zinc-300 leading-relaxed">
-                National IT Academy headquartered in Maharajpur, Chapainawabganj, scaling across 64
-                districts. Offers live cohorts in Full-Stack MERN, Python &amp; Machine Learning,
-                and DevOps. Features Next.js 16, S3 presigned video streaming, and student LMS.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                <TechChip>Next.js 16</TechChip>
-                <TechChip>AWS S3</TechChip>
-                <TechChip>Mongoose 9</TechChip>
-                <TechChip>Vitest</TechChip>
-              </div>
-            </div>
-            <div className="mt-5 pt-3.5 border-t border-white/[0.08] flex items-center justify-between">
-              <span className="font-mono text-xs text-zinc-400">protrainerit.com</span>
-              <a
-                href="https://www.protrainerit.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
-              >
-                Visit Academy <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
-          </div>
-
-          {/* MoneTrix */}
-          <div className="rounded-xl border border-white/10 bg-[#111318] p-5 sm:p-6 flex flex-col justify-between hover:border-white/20 transition-all shadow-lg">
-            <div>
-              <div>
-                <h3 className="text-lg font-bold text-white">MoneTrix</h3>
-                <p className="text-xs text-zinc-400 mt-0.5">Architect &amp; Creator</p>
-              </div>
-              <p className="mt-3 text-xs text-zinc-300 leading-relaxed">
-                E-commerce &amp; digital product delivery SaaS. Engineered with an isolated private
-                MongoDB VPC (strict UFW IP whitelisting, 0.0.0.0 closed), hardened Payment Proxy
-                gateway for local MFS, and Server-Side Tracking (sGTM via Stape + Meta CAPI +
-                deterministic event_id deduplication) bypassing iOS ad-blockers with GA4 DataLayer
-                sync.
-              </p>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                <TechChip>Next.js 16.2</TechChip>
-                <TechChip>Isolated VPC Mongo</TechChip>
-                <TechChip>Payment Proxy</TechChip>
-                <TechChip>Meta CAPI (sGTM)</TechChip>
-                <TechChip>GA4 DataLayer</TechChip>
-              </div>
-            </div>
-            <div className="mt-5 pt-3.5 border-t border-white/[0.08] flex items-center justify-between">
-              <span className="font-mono text-xs text-zinc-400">monetrix.shop</span>
-              <a
-                href="https://www.monetrix.shop"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 hover:text-amber-300"
-              >
-                Visit MoneTrix <ExternalLink className="h-3 w-3" />
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-
-
-      {/* LATEST FIELD NOTES — internal links from homepage to blog posts (crawl depth 1) */}
-      <section
-        id="field-notes"
-        className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-10 border-b border-white/[0.06]"
-      >
-        <div className="flex flex-wrap items-end justify-between gap-3 max-w-3xl">
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Fresh From Production
-            </h2>
-            <p className="mt-1.5 text-zinc-400 text-xs sm:text-sm">
-              Incident post-mortems, architecture decisions, and performance engineering — written
-              from live systems, not theory.
-            </p>
-          </div>
-          <Link
-            to="/blogs"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2 text-xs font-semibold text-zinc-200 transition-colors hover:border-white/20 hover:bg-white/[0.08] hover:text-white"
-          >
-            View All Field Notes <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {blogPosts.slice(0, 3).map((post) => (
-            <Link
-              key={post.slug}
-              to="/blogs/$slug"
-              params={{ slug: post.slug }}
-              className="group flex flex-col rounded-xl border border-white/[0.08] bg-[#0c0e14]/70 p-4 sm:p-5 transition-all hover:border-blue-500/40 hover:bg-[#0f121a]"
+        {/* Row 6 — Social Icon Row & Domain Stamp */}
+        <div
+          className="ink-unfold border-t border-[var(--border)] mt-6 pt-5 flex items-center justify-between gap-3"
+          style={{ animationDelay: "420ms" }}
+        >
+          <div className="flex items-center gap-2.5">
+            <a
+              href="https://github.com/abdullahalmamun-devv"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              title="GitHub"
+              className={socialLinkClass}
             >
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-blue-400">
-                {post.categoryLabel}
-              </span>
-              <h3 className="mt-2 text-sm sm:text-base font-bold text-white leading-snug group-hover:text-blue-300 transition-colors">
-                {post.title}
-              </h3>
-              <p className="mt-2 text-xs text-zinc-400 leading-relaxed line-clamp-2">
-                {post.subtitle}
-              </p>
-              <span className="mt-auto pt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-400">
-                Read Field Note <ArrowRight className="h-3 w-3" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* FREELANCE / REMOTE CONTRACT BANNER */}
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 py-6 sm:py-10">
-        <div className="rounded-xl border border-white/10 bg-gradient-to-b from-[#111318] to-[#0a0c10] p-4 sm:p-6 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="max-w-xl">
-            <div className="text-xs font-mono text-emerald-400 font-semibold uppercase tracking-wider">
-              Ready for Immediate Engagement
-            </div>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-              Hiring for a High-Impact Remote Role or Complex Technical Contract?
-            </h2>
-            <p className="mt-2.5 text-sm text-zinc-400 leading-relaxed">
-              I collaborate asynchronously and synchronously with engineering teams worldwide. From
-              architecting scalable microservices to building custom enterprise AI automation
-              engines.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-blue-500 shadow-sm"
+              <Github className="h-[17px] w-[17px]" strokeWidth={1.75} />
+            </a>
+            <a
+              href="https://www.linkedin.com/in/abdullah-al-mamun-b07295329/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              title="LinkedIn"
+              className={socialLinkClass}
             >
-              Initiate Contact <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
+              <Linkedin className="h-[17px] w-[17px]" strokeWidth={1.75} />
+            </a>
             <a
               href="mailto:hello@iamabdullah.dev"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3.5 py-2 text-xs font-medium text-zinc-300 transition-colors hover:bg-white/10"
+              aria-label="Email"
+              title="Email"
+              className={socialLinkClass}
             >
-              hello@iamabdullah.dev
+              <Mail className="h-[17px] w-[17px]" strokeWidth={1.75} />
             </a>
           </div>
+          <span className="text-xs font-mono text-[var(--muted-foreground)]">iamabdullah.dev</span>
         </div>
-      </section>
+      </article>
     </div>
   );
 }

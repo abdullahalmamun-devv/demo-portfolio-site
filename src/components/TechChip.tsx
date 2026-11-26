@@ -8,9 +8,11 @@ export function TechChip({
   variant?: "default" | "accent" | "success";
 }) {
   const variantStyles = {
-    default: "border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:border-white/15",
-    accent: "border-blue-500/20 bg-blue-500/10 text-blue-300 hover:border-blue-500/30",
-    success: "border-emerald-500/20 bg-emerald-500/10 text-emerald-300 hover:border-emerald-500/30",
+    default:
+      "border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--foreground-secondary)] hover:border-[var(--border-strong)]",
+    accent: "border-[var(--accent-blue)]/25 bg-[var(--accent-blue-soft)] text-[var(--accent-blue)]",
+    success:
+      "border-[var(--status-emerald)]/25 bg-[var(--status-emerald-soft)] text-[var(--status-emerald)]",
   }[variant];
 
   return (
