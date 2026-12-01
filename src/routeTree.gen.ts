@@ -18,6 +18,7 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ToolsIndexRouteImport } from './routes/tools.index'
 import { Route as BlogsIndexRouteImport } from './routes/blogs.index'
+import { Route as ToolsPdfToImageRouteImport } from './routes/tools.pdf-to-image'
 import { Route as BlogsSlugRouteImport } from './routes/blogs.$slug'
 import { Route as ToolsRectifyIndexRouteImport } from './routes/tools.rectify.index'
 import { Route as ToolsRectifyDocsRouteImport } from './routes/tools.rectify.docs'
@@ -67,6 +68,11 @@ const BlogsIndexRoute = BlogsIndexRouteImport.update({
   path: '/blogs/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsPdfToImageRoute = ToolsPdfToImageRouteImport.update({
+  id: '/tools/pdf-to-image',
+  path: '/tools/pdf-to-image',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogsSlugRoute = BlogsSlugRouteImport.update({
   id: '/blogs/$slug',
   path: '/blogs/$slug',
@@ -92,6 +98,7 @@ export interface FileRoutesByFullPath {
   '/skills': typeof SkillsRoute
   '/ventures': typeof VenturesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
+  '/tools/pdf-to-image': typeof ToolsPdfToImageRoute
   '/blogs/': typeof BlogsIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/tools/rectify/docs': typeof ToolsRectifyDocsRoute
@@ -106,6 +113,7 @@ export interface FileRoutesByTo {
   '/skills': typeof SkillsRoute
   '/ventures': typeof VenturesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
+  '/tools/pdf-to-image': typeof ToolsPdfToImageRoute
   '/blogs': typeof BlogsIndexRoute
   '/tools': typeof ToolsIndexRoute
   '/tools/rectify/docs': typeof ToolsRectifyDocsRoute
@@ -121,6 +129,7 @@ export interface FileRoutesById {
   '/skills': typeof SkillsRoute
   '/ventures': typeof VenturesRoute
   '/blogs/$slug': typeof BlogsSlugRoute
+  '/tools/pdf-to-image': typeof ToolsPdfToImageRoute
   '/blogs/': typeof BlogsIndexRoute
   '/tools/': typeof ToolsIndexRoute
   '/tools/rectify/docs': typeof ToolsRectifyDocsRoute
@@ -137,6 +146,7 @@ export interface FileRouteTypes {
     | '/skills'
     | '/ventures'
     | '/blogs/$slug'
+    | '/tools/pdf-to-image'
     | '/blogs/'
     | '/tools/'
     | '/tools/rectify/docs'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
     | '/skills'
     | '/ventures'
     | '/blogs/$slug'
+    | '/tools/pdf-to-image'
     | '/blogs'
     | '/tools'
     | '/tools/rectify/docs'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '/skills'
     | '/ventures'
     | '/blogs/$slug'
+    | '/tools/pdf-to-image'
     | '/blogs/'
     | '/tools/'
     | '/tools/rectify/docs'
@@ -180,6 +192,7 @@ export interface RootRouteChildren {
   SkillsRoute: typeof SkillsRoute
   VenturesRoute: typeof VenturesRoute
   BlogsSlugRoute: typeof BlogsSlugRoute
+  ToolsPdfToImageRoute: typeof ToolsPdfToImageRoute
   BlogsIndexRoute: typeof BlogsIndexRoute
   ToolsIndexRoute: typeof ToolsIndexRoute
   ToolsRectifyDocsRoute: typeof ToolsRectifyDocsRoute
@@ -251,6 +264,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogsIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools/pdf-to-image': {
+      id: '/tools/pdf-to-image'
+      path: '/tools/pdf-to-image'
+      fullPath: '/tools/pdf-to-image'
+      preLoaderRoute: typeof ToolsPdfToImageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blogs/$slug': {
       id: '/blogs/$slug'
       path: '/blogs/$slug'
@@ -284,6 +304,7 @@ const rootRouteChildren: RootRouteChildren = {
   SkillsRoute: SkillsRoute,
   VenturesRoute: VenturesRoute,
   BlogsSlugRoute: BlogsSlugRoute,
+  ToolsPdfToImageRoute: ToolsPdfToImageRoute,
   BlogsIndexRoute: BlogsIndexRoute,
   ToolsIndexRoute: ToolsIndexRoute,
   ToolsRectifyDocsRoute: ToolsRectifyDocsRoute,

@@ -41,6 +41,19 @@
       ]
     },
     {
+      "name": "Raster PDF to Image",
+      "short_name": "Raster",
+      "description": "100% browser-local single & bulk PDF to JPG, PNG, WebP converter",
+      "url": "/tools/pdf-to-image",
+      "icons": [
+        {
+          "src": "/apple-touch-icon.png",
+          "sizes": "180x180",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Tools",
       "short_name": "Tools",
       "description": "Open-source developer utilities and browser tools",

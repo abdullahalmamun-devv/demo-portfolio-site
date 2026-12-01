@@ -217,14 +217,17 @@ gtag('config', '${GA4_ID}', { anonymize_ip: true });
           {
             "@context": "https://schema.org",
             "@type": "WebSite",
+            "@id": "https://iamabdullah.dev/#website",
             name: "Abdullah Al Mamun",
             url: "https://iamabdullah.dev",
             inLanguage: "en-US",
             description: "Senior full-stack engineer and tech founder operating 4 live platforms.",
+            publisher: { "@id": "https://iamabdullah.dev/#person" },
           },
           {
             "@context": "https://schema.org",
             "@type": "Person",
+            "@id": "https://iamabdullah.dev/#person",
             name: "Abdullah Al Mamun",
             alternateName: "Abdullah",
             jobTitle: "Full-Stack Developer & Tech Founder",
@@ -234,6 +237,7 @@ gtag('config', '${GA4_ID}', { anonymize_ip: true });
             sameAs: [
               "https://github.com/abdullahalmamun-devv",
               "https://www.linkedin.com/in/abdullah-al-mamun-b07295329/",
+              "https://www.npmjs.com/~iamabdullah",
               "https://subsdrop.com",
               "https://www.protrainerit.com",
               "https://quickmation.online",
@@ -261,6 +265,9 @@ gtag('config', '${GA4_ID}', { anonymize_ip: true });
               "Server-Side Tracking",
               "Meta CAPI",
               "Enterprise AI Automation",
+              "Client-Side Document Processing",
+              "WebAssembly",
+              "PDF Engineering",
             ],
           },
         ]),
@@ -292,12 +299,15 @@ function RootLayout() {
   const { theme } = useTheme();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isRectify = pathname === "/tools/rectify" || pathname.startsWith("/tools/rectify/");
-  const isStandaloneWorkspace = pathname === "/" || isRectify;
+  const isRaster =
+    pathname === "/tools/pdf-to-image" || pathname.startsWith("/tools/pdf-to-image/");
+  const isStandaloneTool = isRectify || isRaster;
+  const isStandaloneWorkspace = pathname === "/" || isStandaloneTool;
 
   return (
     <div
       className={`relative min-h-[100dvh] ${
-        isRectify ? "bg-[var(--background)]" : "paper-pixel-bg"
+        isStandaloneTool ? "bg-[var(--background)]" : "paper-pixel-bg"
       } text-[var(--foreground)] flex flex-col justify-between overflow-x-clip w-full max-w-full transition-colors duration-200`}
     >
       {isStandaloneWorkspace ? (

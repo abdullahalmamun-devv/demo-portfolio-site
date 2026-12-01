@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ChevronDown } from "lucide-react";
+import { Check, ChevronDown } from "lucide-react";
 import {
   RECTIFY_CAPABILITIES,
+  RECTIFY_COMPARISON_ROWS,
   RECTIFY_COMPATIBILITY_LINE,
   RECTIFY_FAQS,
   RECTIFY_GEO_HEADING,
@@ -21,7 +22,10 @@ export function RectifySeoGuide() {
           <h2 className="font-display text-xl font-semibold tracking-tight text-[#111318] sm:text-2xl dark:text-[#f4f5f7]">
             {RECTIFY_GEO_HEADING}
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-[#5c6370] sm:text-[15px] dark:text-[#9098a6]">
+          <p
+            data-aeo-summary=""
+            className="mt-3 text-sm leading-relaxed text-[#5c6370] sm:text-[15px] dark:text-[#9098a6]"
+          >
             {RECTIFY_GEO_SUMMARY}
           </p>
           <p className="mt-3 font-mono text-xs text-[#6b7280] dark:text-[#7c8594]">
@@ -76,6 +80,65 @@ export function RectifySeoGuide() {
           </div>
         </div>
 
+        {/* Browser-Local vs Cloud Scanners Comparison Table */}
+        <div>
+          <h2 className="font-display text-base font-semibold tracking-tight text-[#111318] sm:text-lg dark:text-[#f4f5f7]">
+            Why Browser-Local vs Cloud Scanners
+          </h2>
+          <div className="mt-5 overflow-hidden rounded-xl border border-[#e2e6ee] bg-white dark:border-white/[0.08] dark:bg-[#111318]">
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[560px] border-collapse text-left text-xs sm:text-[13px]">
+                <thead>
+                  <tr className="border-b border-[#e2e6ee] bg-[#f7f8fa]/70 dark:border-white/[0.08] dark:bg-white/[0.02]">
+                    <th
+                      scope="col"
+                      className="px-4 py-3 font-medium text-[#5c6370] sm:px-5 dark:text-[#9098a6]"
+                    >
+                      Capability
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-4 py-3 font-semibold text-emerald-700 sm:px-5 dark:text-emerald-400"
+                    >
+                      Rectify (Browser-Local)
+                    </th>
+                    <th
+                      scope="col"
+                      className="px-4 py-3 font-medium text-[#5c6370] sm:px-5 dark:text-[#9098a6]"
+                    >
+                      Cloud Document Scanners
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#e2e6ee] dark:divide-white/[0.08]">
+                  {RECTIFY_COMPARISON_ROWS.map((row) => (
+                    <tr key={row.feature} className="align-top">
+                      <th
+                        scope="row"
+                        className="px-4 py-3.5 font-medium text-[#111318] sm:px-5 dark:text-[#f4f5f7]"
+                      >
+                        {row.feature}
+                      </th>
+                      <td className="px-4 py-3.5 text-[#111318] sm:px-5 dark:text-[#f4f5f7]">
+                        <span className="inline-flex items-start gap-2">
+                          <Check
+                            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                            aria-hidden="true"
+                          />
+                          <span>{row.rectify}</span>
+                        </span>
+                      </td>
+                      <td className="px-4 py-3.5 text-[#5c6370] sm:px-5 dark:text-[#9098a6]">
+                        {row.cloudScanners}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
         {/* Frequently Asked Questions (8 native HTML <details>/<summary> items) */}
         <div>
           <h2 className="font-display text-base font-semibold tracking-tight text-[#111318] sm:text-lg dark:text-[#f4f5f7]">
@@ -91,18 +154,45 @@ export function RectifySeoGuide() {
                     aria-hidden="true"
                   />
                 </summary>
-                <div className="px-5 pb-4 text-xs leading-relaxed text-[#5c6370] sm:text-[13px] dark:text-[#9098a6]">
+                <p
+                  data-aeo-answer=""
+                  className="px-5 pb-4 text-xs leading-relaxed text-[#5c6370] sm:text-[13px] dark:text-[#9098a6]"
+                >
                   {item.answer}
-                </div>
+                </p>
               </details>
             ))}
           </div>
         </div>
 
+        {/* Companion Tool Cross-Link Card */}
+        <aside
+          aria-label="Companion tool: Raster PDF to Image"
+          className="flex flex-col gap-4 rounded-xl border border-[#e2e6ee] bg-white p-5 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08] dark:bg-[#111318]"
+        >
+          <p className="max-w-xl text-xs leading-relaxed text-[#5c6370] sm:text-[13px] dark:text-[#9098a6]">
+            Working the other direction? Convert single or bulk PDF files into crisp JPG, PNG, or
+            WebP images up to 300 DPI with{" "}
+            <strong className="font-semibold text-[#111318] dark:text-[#f4f5f7]">Raster</strong>.
+          </p>
+          <Link
+            to="/tools/pdf-to-image"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg border border-[#d6dce6] bg-[#f7f8fa] px-3.5 py-2 text-xs font-medium text-[#111318] transition-colors hover:border-[#b9c2d1] hover:bg-[#eef1f6] dark:border-white/[0.12] dark:bg-white/[0.04] dark:text-[#f4f5f7] dark:hover:border-white/[0.2] dark:hover:bg-white/[0.08]"
+          >
+            Open Raster PDF to Image →
+          </Link>
+        </aside>
+
         {/* Quiet Studio Footer Row */}
         <footer className="flex flex-col gap-3 border-t border-[#e2e6ee] pt-8 text-xs text-[#5c6370] sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08] dark:text-[#9098a6]">
           <p>Rectify — Client-side document scanner &amp; PDF studio.</p>
           <nav aria-label="Related links" className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <Link
+              to="/tools/pdf-to-image"
+              className="font-medium text-[#5c6370] transition-colors hover:text-[#111318] dark:text-[#9098a6] dark:hover:text-[#f4f5f7]"
+            >
+              Raster PDF to Image
+            </Link>
             <Link
               to="/tools/rectify/docs"
               className="font-medium text-[#5c6370] transition-colors hover:text-[#111318] dark:text-[#9098a6] dark:hover:text-[#f4f5f7]"

@@ -1,11 +1,12 @@
 # Abdullah Al Mamun (iamabdullah.dev)
 
-> Full-stack developer, systems architect, and tech founder operating SubsDrop, QuickMation, Pro Trainer IT, and MoneTrix, alongside free browser-local utilities including the Rectify document scanner.
+> Full-stack developer, systems architect, and tech founder operating SubsDrop, QuickMation, Pro Trainer IT, and MoneTrix, alongside free browser-local utilities including the Rectify document scanner and Raster bulk PDF to image converter.
 
 ## Free Browser Tools
 
 - [Rectify — Browser-Local Document Scanner & Multi-Page PDF Studio](https://iamabdullah.dev/tools/rectify): Free, 100% on-device document scanner in the browser with zero server uploads and zero watermarks. Supports automatic perspective straightening, shadow cleanup, multi-page A4 PDF and ZIP export, under-100 KB / under-300 KB portal size optimization, custom W x H px dimensions, two-sided ID card A4 sheets, ink signatures, blackout/blur privacy redaction, and a live camera viewfinder.
 - [Rectify Developer Docs — Embed API & Client-Side NPM SDK](https://iamabdullah.dev/tools/rectify/docs): Developer documentation and live interactive playground for embedding Rectify in any web app via the `rectify-embed:v1` iframe/popup `postMessage` API or installing `@iamabdullah/rectify-sdk` (headless TypeScript engine, popup helper, and React hook/component). Runs 100% in the browser with zero server calls, zero API keys, and zero rate limits.
+- [Raster — Bulk PDF to JPG, PNG & WebP Converter](https://iamabdullah.dev/tools/pdf-to-image): Free, 100% browser-local single and bulk PDF to image converter with zero server uploads, no accounts, and no watermarks. Converts one or multiple PDFs into crisp JPG, PNG, or WebP images at 150, 200, or 300 DPI, supports visual thumbnail selection and range syntax (e.g., `1, 3-5`), transparent PNG/WebP backgrounds, per-image compression under 100 KB / 200 KB / 300 KB / 500 KB, local unlocking of password-protected PDFs, single-page downloads, and organized bulk ZIP archives (per-PDF folders or flat list).
 - [TempMail (temp.subsdrop.com)](https://temp.subsdrop.com): Ultra-lightweight (<28 KB gzipped) open-source disposable email inbox powered by custom DNS MX routing (`smtp.catchmail.io`), 5-second non-blocking polling, and an open REST API.
 - [EnvLink CLI](https://www.npmjs.com/package/envlink): Open-source, zero-account CLI (`npx envlink create` / `npx envlink install <id>`) for sharing `.env` secrets with client-side AES-256-GCM encryption, mandatory passphrases, and automatic expiration.
 - [Meta CAPI SHA-256 PII Normalizer & event_id Generator](https://iamabdullah.dev/tools#meta-capi-normalizer): Client-side Web Crypto API utility for normalizing and SHA-256 hashing Meta Conversions API `user_data` fields and generating deterministic deduplication keys.
@@ -16,7 +17,7 @@
 - [Ventures](https://iamabdullah.dev/ventures): Detailed breakdown of four live production platforms, architectures, and operating roles.
 - [Case Studies](https://iamabdullah.dev/case-studies): Production engineering case studies covering caching, security hardening, payment proxies, and server-side attribution.
 - [Skills & Architecture](https://iamabdullah.dev/skills): Full-stack engineering capabilities across Node.js, Next.js, React, TypeScript, Redis, MongoDB, PostgreSQL, Linux hardening, and AI automation.
-- [Developer Tools](https://iamabdullah.dev/tools): Hub for Rectify, TempMail, EnvLink CLI, SubsDrop ecosystem utilities, and the interactive Meta CAPI normalizer.
+- [Developer Tools](https://iamabdullah.dev/tools): Hub for Rectify, Raster, TempMail, EnvLink CLI, SubsDrop ecosystem utilities, and the interactive Meta CAPI normalizer.
 - [Technical Blog](https://iamabdullah.dev/blogs): Production post-mortems, backend systems notes, security guides, and marketing engineering blueprints.
 - [Contact](https://iamabdullah.dev/contact): Direct project inquiries and engineering consultation (`hello@iamabdullah.dev`).
 
@@ -39,4 +40,4 @@
 
 ## Full Reference
 
-- [Complete Knowledge Base (llms-full.txt)](https://iamabdullah.dev/llms-full.txt): Detailed factual profile, structured Rectify capabilities and Q&A, venture architectures, and article summaries for AI search and citation.
+- [Complete Knowledge Base (llms-full.txt)](https://iamabdullah.dev/llms-full.txt): Detailed factual profile, structured Rectify and Raster capabilities, AEO comparison matrix, format & DPI quick reference, venture architectures, and article summaries for AI search and citation.

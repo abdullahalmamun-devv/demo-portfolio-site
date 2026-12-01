@@ -285,48 +285,53 @@ export function ToolsSkeleton() {
       <SectionHeaderSkeleton hasEyebrow />
 
       <div className="mt-8 grid gap-6 sm:mt-12 lg:grid-cols-2">
-        {/* Featured Studio Card: Rectify (Full Width) */}
-        <div className="paper-card relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-2">
-          <PixelCorners inset="10px" />
-          <div>
-            <div className="flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-start sm:justify-between">
-              <div className="space-y-2">
-                <SkeletonBar className="h-3.5 w-44" />
-                <SkeletonBar className="h-7 w-72 sm:w-96 max-w-full" />
-              </div>
-              <SkeletonBar className="h-6 w-36 rounded-md shrink-0 self-start" />
-            </div>
-
-            <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-center">
-              <div className="lg:col-span-7">
+        {/* Featured Studio Card 1: Rectify (Full Width) */}
+        {[0, 1].map((studioIdx) => (
+          <div
+            key={studioIdx}
+            className="paper-card relative flex flex-col justify-between rounded-2xl p-6 sm:p-7 lg:col-span-2"
+          >
+            <PixelCorners inset="10px" />
+            <div>
+              <div className="flex flex-col gap-3 border-b border-[var(--border)] pb-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-2">
-                  <SkeletonBar className="h-3.5 w-full" />
-                  <SkeletonBar className="h-3.5 w-11/12" />
-                  <SkeletonBar className="h-3.5 w-4/5" />
+                  <SkeletonBar className="h-3.5 w-44" />
+                  <SkeletonBar className="h-7 w-72 sm:w-96 max-w-full" />
                 </div>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {["w-24", "w-32", "w-32", "w-28", "w-24"].map((w, idx) => (
-                    <SkeletonBar key={idx} className={`h-6 rounded-md ${w}`} />
+                <SkeletonBar className="h-6 w-36 rounded-md shrink-0 self-start" />
+              </div>
+
+              <div className="mt-5 grid gap-6 lg:grid-cols-12 lg:items-center">
+                <div className="lg:col-span-7">
+                  <div className="space-y-2">
+                    <SkeletonBar className="h-3.5 w-full" />
+                    <SkeletonBar className="h-3.5 w-11/12" />
+                    <SkeletonBar className="h-3.5 w-4/5" />
+                  </div>
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {["w-24", "w-32", "w-32", "w-28", "w-24"].map((w, idx) => (
+                      <SkeletonBar key={idx} className={`h-6 rounded-md ${w}`} />
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 lg:col-span-5">
+                  {[0, 1, 2, 3].map((idx) => (
+                    <div key={idx} className="space-y-1.5">
+                      <SkeletonBar className="h-3 w-20" />
+                      <SkeletonBar className="h-3.5 w-28" />
+                    </div>
                   ))}
                 </div>
               </div>
+            </div>
 
-              <div className="grid grid-cols-2 gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-4 lg:col-span-5">
-                {[0, 1, 2, 3].map((idx) => (
-                  <div key={idx} className="space-y-1.5">
-                    <SkeletonBar className="h-3 w-20" />
-                    <SkeletonBar className="h-3.5 w-28" />
-                  </div>
-                ))}
-              </div>
+            <div className="mt-6 flex flex-col gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
+              <SkeletonBar className="h-9 w-44 rounded-lg" />
+              <SkeletonBar className="h-3.5 w-60 max-w-full" />
             </div>
           </div>
-
-          <div className="mt-6 flex flex-col gap-3 border-t border-[var(--border)] pt-5 sm:flex-row sm:items-center sm:justify-between">
-            <SkeletonBar className="h-9 w-44 rounded-lg" />
-            <SkeletonBar className="h-3.5 w-60 max-w-full" />
-          </div>
-        </div>
+        ))}
 
         {/* Featured Card 1: TempMail */}
         <div className="paper-card relative flex h-full flex-col justify-between rounded-2xl p-6 sm:p-7">
@@ -521,6 +526,56 @@ export function RectifySkeleton() {
 
         {/* Quiet "Try sample" Link Placeholder */}
         <SkeletonBar className="mt-5 h-3.5 w-40" />
+      </main>
+    </div>
+  );
+}
+
+export function RasterSkeleton() {
+  return (
+    <div
+      aria-busy="true"
+      aria-label="Loading Raster Studio"
+      className="flex min-h-[100dvh] w-full flex-col bg-[var(--background)]"
+    >
+      {/* Studio Top Header Bar */}
+      <header className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--surface)] px-2.5 sm:gap-3 sm:px-4">
+        {/* Left: Back link + Divider + Logo */}
+        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
+          <SkeletonBar className="h-8 w-8 shrink-0 rounded-lg sm:w-16" />
+          <span className="h-4 w-px shrink-0 bg-[var(--border)]" aria-hidden="true" />
+          <div className="flex min-w-0 items-center gap-2">
+            <SkeletonBar className="h-6 w-6 shrink-0 rounded-md" />
+            <SkeletonBar className="h-4 w-14 sm:w-16" />
+          </div>
+        </div>
+
+        {/* Right: Theme toggle button */}
+        <div className="flex shrink-0 items-center justify-end">
+          <SkeletonBar className="h-8 w-8 shrink-0 rounded-lg" />
+        </div>
+      </header>
+
+      {/* Centered Empty-State Workspace Column */}
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12">
+        {/* Centered Page Heading + Subtitle */}
+        <div className="flex w-full max-w-xl flex-col items-center text-center">
+          <SkeletonBar className="h-8 w-64 max-w-full sm:h-9 sm:w-80" />
+          <SkeletonBar className="mt-2.5 h-4 w-72 max-w-full sm:w-[28rem]" />
+        </div>
+
+        {/* Unified Dashed PDF Dropzone Card */}
+        <div className="mt-7 flex min-h-[260px] w-full flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)] px-6 py-11 text-center sm:min-h-[290px] sm:px-10 sm:py-14">
+          <SkeletonBar className="h-12 w-12 rounded-xl" />
+          <SkeletonBar className="mt-4 h-4 w-60 max-w-full sm:w-80" />
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <SkeletonBar className="h-10 w-40 rounded-lg" />
+          </div>
+          <SkeletonBar className="mt-5 h-3.5 w-64 max-w-full sm:w-80" />
+        </div>
+
+        {/* Quiet Sample PDF Link Placeholder */}
+        <SkeletonBar className="mt-5 h-3.5 w-44" />
       </main>
     </div>
   );

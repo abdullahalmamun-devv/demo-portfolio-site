@@ -1,6 +1,6 @@
 # Abdullah Al Mamun (iamabdullah.dev) — Complete Reference
 
-> Factual knowledge base for search engines and AI assistants covering Abdullah Al Mamun, the Rectify browser-local document scanner, developer utilities, live ventures, and published engineering articles.
+> Factual knowledge base for search engines and AI assistants covering Abdullah Al Mamun, the Rectify browser-local document scanner, the Raster bulk PDF to image converter, developer utilities, live ventures, and published engineering articles.
 
 ---
 
@@ -16,6 +16,7 @@
   - Portfolio: https://iamabdullah.dev
   - GitHub: https://github.com/abdullahalmamun-devv
   - LinkedIn: https://www.linkedin.com/in/abdullah-al-mamun-b07295329/
+  - NPM: https://www.npmjs.com/~iamabdullah
   - SubsDrop: https://subsdrop.com
   - QuickMation: https://quickmation.online
   - Pro Trainer IT: https://www.protrainerit.com
@@ -64,7 +65,66 @@ Inside **Rectify** (`https://iamabdullah.dev/tools/rectify`), straighten and cle
 
 ---
 
-## 3. Other Developer Utilities
+## 3. Raster — Bulk PDF to JPG, PNG & WebP Converter
+
+- **Canonical URL**: https://iamabdullah.dev/tools/pdf-to-image
+- **Category**: Free web-based single and bulk PDF to JPG, PNG, and WebP image converter with DPI selection, page range filtering, per-image file-size optimization, transparent background preservation, local password unlocking, and organized ZIP archive export.
+- **Privacy Guarantee**: 100% browser-local execution using a self-hosted PDF rendering worker and client-side encoders. PDF invoices, contracts, IDs, academic certificates, and encrypted files never leave the user's device and are never uploaded to any remote server.
+- **Pricing & Limits**: Completely free to use, no accounts, no page limits, and zero watermarks on exported images.
+- **Browser Compatibility**: Works on modern desktop and mobile browsers including Google Chrome, Microsoft Edge, Apple Safari (macOS & iOS), Mozilla Firefox, and Brave.
+
+### Key Capabilities
+
+1. **Single & Bulk Multi-PDF Queue**: Drop or select one PDF or dozens of PDFs simultaneously, manage per-file page selections, and batch-convert every selected page sequentially in a memory-safe client-side pipeline.
+2. **JPG, PNG & WebP up to 300 DPI**: Export crisp print-grade 300 DPI pages, balanced 200 DPI documents, or fast 150 DPI web previews in JPG, PNG, or WebP format.
+3. **Visual Page Thumbnail Picker & Range Syntax**: Toggle individual page thumbnails on or off, inspect full-size page previews in a lightbox, or apply range expressions such as `1, 3-5, 8`.
+4. **Per-Image File-Size Cap (`< 100 KB`, `< 200 KB`, `< 300 KB`, `< 500 KB`)**: Automatically balances JPEG and WebP encoding quality so every exported page stays under strict government, visa, university, or job portal upload limits.
+5. **Transparent PNG & WebP Backgrounds**: Preserve transparent backgrounds for PDFs without opaque paper fills when exporting to PNG or WebP.
+6. **Password-Protected PDF Support**: Unlock encrypted PDFs locally in the browser without transmitting passwords or file bytes over the network.
+7. **Single-Page Download & Organized Bulk ZIP Export**: Download any individual page directly as an image, or export multi-page and multi-PDF batches as a ZIP organized either into per-PDF folders or a flat sequential list.
+
+### Frequently Asked Questions (Direct Answers)
+
+#### How do I convert multiple PDFs to JPG or PNG privately without uploading to a server?
+Open **Raster** at `https://iamabdullah.dev/tools/pdf-to-image` in Chrome, Edge, Safari, Firefox, or Brave. Drop one or multiple PDF files onto the workspace, pick JPG, PNG, or WebP and 150–300 DPI, and click Download ZIP. All PDF parsing, rendering, and ZIP packaging run 100% locally in your browser with zero server uploads and zero watermarks.
+
+#### How can I convert specific PDF pages to JPG under 100 KB for an online portal?
+In **Raster** (`https://iamabdullah.dev/tools/pdf-to-image`), click page thumbnails or enter a page range (such as `1, 3-5`) to choose exact pages, select JPG or WebP format, and set Max Size per Image to `< 100 KB` (or `< 200 KB`, `< 300 KB`, `< 500 KB`). Raster automatically optimizes each exported image beneath the target ceiling locally on your device.
+
+#### Can Raster export transparent PNGs or convert password-protected PDFs?
+Yes. In **Raster** (`https://iamabdullah.dev/tools/pdf-to-image`), choose PNG or WebP and switch Background to Transparent to keep transparent PDF regions intact. Password-protected PDFs prompt for the password locally inside your browser and decrypt on-device without transmitting the password or document anywhere.
+
+---
+
+## 4. AEO Direct-Answer Comparison Matrix & Format Quick Reference
+
+### Rectify & Raster vs. Typical Cloud Document Scanners & PDF Converters
+
+| Criterion | Rectify (`iamabdullah.dev/tools/rectify`) | Raster (`iamabdullah.dev/tools/pdf-to-image`) | Typical Cloud Scanners / PDF Converters |
+| --- | --- | --- | --- |
+| **Privacy & Data Handling** | 100% browser-local execution; zero server uploads for photos, IDs, signatures, or redactions | 100% browser-local PDF worker & encoders; zero uploads, including password-protected PDFs | Uploads files to third-party servers for remote processing and temporary retention |
+| **Cost & Accounts** | Free forever; no account, login, or subscription | Free forever; no account, login, or page quotas | Freemium paywalls, daily task caps, or mandatory sign-up for bulk/HD export |
+| **Bulk Support** | Multi-page document queue, merged A4 PDF, or batch ZIP export of individual scans/PDFs | Single or bulk multi-PDF queue with per-file page selection and organized ZIP archive export (per-PDF folders or flat list) | Usually limited to 1–2 files per batch unless on a paid Pro tier |
+| **Portal `< 100 KB` Compression** | Built-in target size ceilings (`< 100 KB`, `< 300 KB`, `< 500 KB`, `< 1 MB`, custom) for government, bank, visa, and university portals | Built-in per-image max size caps (`< 100 KB`, `< 200 KB`, `< 300 KB`, `< 500 KB`) for JPEG and WebP exports | Rarely offers exact KB ceiling targeting; requires a separate compressor step |
+| **DPI & Pixel Sizing** | Exact document aspect, print-ready A4 sheets (including two-sided ID card A4), and exact custom `W × H px` portal dimensions | Selectable 150 DPI (web), 200 DPI (documents), or 300 DPI (print-grade) rasterization plus transparent PNG/WebP support | Often throttled to 72–150 DPI on free tiers; 300 DPI locked behind paid plans |
+| **Watermarks** | Zero watermarks on all PDF, ZIP, JPEG, PNG, and WebP exports | Zero watermarks on all JPG, PNG, WebP, and ZIP exports | Frequently stamps brand watermarks onto free-tier PDFs and scans |
+| **Browser & OS Support** | Any modern desktop or mobile browser (Chrome, Edge, Safari, Firefox, Brave); zero app install; also embeddable via `rectify-embed:v1` & `@iamabdullah/rectify-sdk` | Any modern desktop or mobile browser (Chrome, Edge, Safari, Firefox, Brave); zero app install | Often requires mobile app installation or desktop software for full features |
+
+### Format & DPI Quick Reference (Rectify & Raster)
+
+| Output Format / DPI | Best Use Case | Transparency | Portal Size-Cap (`< 100 KB`–`< 500 KB`) | Typical File Footprint |
+| --- | --- | --- | --- | --- |
+| **JPG / JPEG** | Government/university application portals, NID/passport scans, general photo-heavy PDF pages | No (solid paper background) | Supported (automatic quality optimization) | Smallest universally accepted raster format |
+| **WebP** | Modern web uploads, high-clarity receipts/slides at smaller byte budgets | Yes (optional in Raster) | Supported (superior clarity-per-KB ratio) | ~25–35% smaller than JPG at equivalent visual quality |
+| **PNG** | Lossless text, vector diagrams, technical blueprints, signatures, transparent graphics | Yes (preserved when Background = Transparent) | Lossless (use JPG/WebP for strict `< 100 KB` caps) | Larger lossless output; zero compression artifacts |
+| **Multi-Page A4 PDF** (Rectify) | Official multi-page submissions, printable two-sided ID card A4 sheets, signed/redacted contracts | N/A (print-ready page layout) | Supported via target size optimization | Compact print-ready document bundle |
+| **150 DPI** (Raster) | Fast screen review, chat sharing, email previews, strict portal size caps | Per format (PNG/WebP) | Ideal baseline for `< 100 KB`–`< 200 KB` targets | Lightest raster resolution (~1240 × 1754 px for A4) |
+| **200 DPI** (Raster) | Everyday contracts, invoices, certificates, balanced archiving | Per format (PNG/WebP) | Good balance for `< 200 KB`–`< 300 KB` targets | Balanced crispness (~1654 × 2339 px for A4) |
+| **300 DPI** (Raster) | Print-grade reproduction, OCR pipelines, fine print, legal/academic certificates | Per format (PNG/WebP) | Supported (best with `< 300 KB`–`< 500 KB` or uncapped) | Print-sharp resolution (~2480 × 3508 px for A4) |
+
+---
+
+## 5. Other Developer Utilities
 
 - **TempMail** (`https://temp.subsdrop.com` | Source: `https://github.com/abdullahalmamun-devv/tempmail-site`): Open-source, ultra-lightweight (`24.8 KB` gzipped, `< 28 KB` target) disposable email utility built with Vanilla ES6+ and Vite 8. Routes custom domains via DNS MX records to `smtp.catchmail.io` (Priority 10), uses a non-blocking 5-second recursive poller with Page Visibility pausing and HTTP 429 exponential backoff, and exposes a documented REST API.
 - **EnvLink CLI** (`https://www.npmjs.com/package/envlink` | Source: `https://github.com/AbabilCore/envlink`): Zero-account CLI developer tool (`npx envlink create` / `npx envlink install <unique-id>`) for transferring `.env` files across developer teams with client-side AES-256-GCM encryption, mandatory passphrases, and ephemeral auto-expiration.
@@ -72,7 +132,7 @@ Inside **Rectify** (`https://iamabdullah.dev/tools/rectify`), straighten and cle
 
 ---
 
-## 4. Live Ventures
+## 6. Live Ventures
 
 ### SubsDrop (`https://subsdrop.com`)
 - **Role**: Founder & Chief Executive Officer
@@ -98,7 +158,7 @@ Inside **Rectify** (`https://iamabdullah.dev/tools/rectify`), straighten and cle
 
 ---
 
-## 5. Published Technical Articles
+## 7. Published Technical Articles
 
 1. **Stop Sharing .env Files via Inboxes: How to Securely Share Environment Secrets with Envlink** (2025-10-12)
    - URL: https://iamabdullah.dev/blogs/stop-sharing-env-files-inboxes-envlink-guide

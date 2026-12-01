@@ -15,6 +15,12 @@ export interface RectifyFaqItem {
   readonly answer: string;
 }
 
+export interface RectifyComparisonRow {
+  readonly feature: string;
+  readonly rectify: string;
+  readonly cloudScanners: string;
+}
+
 export const RECTIFY_TITLE =
   "Rectify — Free Private Document Scanner, Multi-Page PDF, ZIP & ID Card Studio";
 
@@ -128,5 +134,38 @@ export const RECTIFY_FAQS: readonly RectifyFaqItem[] = [
     question: "Is Rectify completely free and without watermarks or accounts?",
     answer:
       "Yes. Rectify is completely free to use with no account registration, no subscriptions, no page limits, and no watermarks added to your exported PDFs, ZIP archives, or images.",
+  },
+];
+
+export const RECTIFY_COMPARISON_ROWS: readonly RectifyComparisonRow[] = [
+  {
+    feature: "Privacy & Uploads",
+    rectify: "100% browser-local processing; files never leave your device",
+    cloudScanners: "Uploads document images to remote servers for processing",
+  },
+  {
+    feature: "Portal < 100 KB Compression",
+    rectify: "Built-in < 100 KB, < 300 KB, < 500 KB & < 1 MB size ceilings",
+    cloudScanners: "Generic quality presets or requires a separate compressor",
+  },
+  {
+    feature: "Output Sizing (Document / A4 / Custom px)",
+    rectify: "Exact cropped document size, Print A4, or Custom W × H px",
+    cloudScanners: "Usually forces A4 or US Letter with fixed white margins",
+  },
+  {
+    feature: "Multi-Page PDF & ZIP",
+    rectify: "Merged PDF, separate PDFs in ZIP, or WebP/JPG/PNG ZIP batches",
+    cloudScanners: "Often limits page counts or restricts batch ZIP exports",
+  },
+  {
+    feature: "Ink Sign & Permanent Redaction",
+    rectify: "Drawn ink signature plus permanently flattened blackout & blur",
+    cloudScanners: "Often omitted or stored as removable annotation layers",
+  },
+  {
+    feature: "Cost & Watermarks",
+    rectify: "Free, no account or sign-up, zero watermarks",
+    cloudScanners: "Freemium paywalls, daily quotas, or branded watermarks",
   },
 ];
