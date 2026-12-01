@@ -58,6 +58,10 @@ export const Route = createFileRoute("/blogs/$slug")({
       keywords: post.seo.keywords.join(", "),
       articleSection: post.categoryLabel,
       inLanguage: "en",
+      speakable: {
+        "@type": "SpeakableSpecification",
+        cssSelector: ["article h1", "[data-aeo-summary]"],
+      },
     };
 
     const breadcrumbLd = {
@@ -185,6 +189,24 @@ const ALERT_STYLES: Record<
     label: "text-[var(--accent-blue)]",
   },
 };
+
+function renderInlineCode(text: string) {
+  const parts = text.split(/(`[^`]+`)/g);
+  if (parts.length === 1) return text;
+  return parts.map((part, idx) => {
+    if (part.startsWith("`") && part.endsWith("`") && part.length > 2) {
+      return (
+        <code
+          key={idx}
+          className="rounded border border-[var(--border)] bg-[var(--surface-subtle)] px-1.5 py-0.5 font-mono text-[0.875em] text-[var(--foreground)]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    return part;
+  });
+}
 
 function BlogPostDetail() {
   const { slug } = Route.useParams();
@@ -360,9 +382,12 @@ function BlogPostDetail() {
           {/* Main Article Content */}
           <div className="lg:col-span-8 space-y-10 min-w-0">
             {/* Executive Abstract (Clean Blockquote Lead) */}
-            <div className="border-l-2 border-[var(--border-strong)] pl-4 sm:pl-5 py-1">
+            <div
+              data-aeo-summary
+              className="border-l-2 border-[var(--border-strong)] pl-4 sm:pl-5 py-1"
+            >
               <p className="text-[15px] sm:text-[17px] text-[var(--foreground)] leading-[1.8] font-normal italic">
-                {post.summary}
+                {renderInlineCode(post.summary)}
               </p>
             </div>
 
@@ -404,10 +429,57 @@ function BlogPostDetail() {
                         key={pIdx}
                         className="text-[15px] sm:text-[16px] text-[var(--foreground-secondary)] leading-[1.8] font-normal"
                       >
-                        {p}
+                        {renderInlineCode(p)}
                       </p>
                     ))}
                   </div>
+
+                  {/* Structured Comparison / Benchmark Table */}
+                  {section.table && (
+                    <div className="my-6 overflow-x-auto rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)]/40">
+                      <table className="w-full min-w-[560px] border-collapse text-left text-xs sm:text-sm">
+                        {section.table.caption && (
+                          <caption className="px-4 py-2.5 text-left font-mono text-[11px] text-[var(--muted-foreground)] border-b border-[var(--border)]">
+                            {section.table.caption}
+                          </caption>
+                        )}
+                        <thead>
+                          <tr className="border-b border-[var(--border)] bg-[var(--surface-subtle)]">
+                            {section.table.headers.map((header, hIdx) => (
+                              <th
+                                key={hIdx}
+                                scope="col"
+                                className="px-3.5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--foreground)]"
+                              >
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--border)]">
+                          {section.table.rows.map((row, rIdx) => (
+                            <tr
+                              key={rIdx}
+                              className="transition-colors hover:bg-[var(--surface-subtle)]/60"
+                            >
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`px-3.5 py-2.5 align-top leading-relaxed ${
+                                    cIdx === 0
+                                      ? "font-medium text-[var(--foreground)] whitespace-nowrap"
+                                      : "text-[var(--foreground-secondary)]"
+                                  }`}
+                                >
+                                  {renderInlineCode(cell)}
+                                </td>
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
 
                   {/* Clean Architectural Alert Note */}
                   {section.alert && (
@@ -420,7 +492,7 @@ function BlogPostDetail() {
                         {section.alert.title}
                       </div>
                       <p className="text-xs sm:text-sm text-[var(--foreground-secondary)] leading-relaxed">
-                        {section.alert.content}
+                        {renderInlineCode(section.alert.content)}
                       </p>
                     </div>
                   )}
@@ -440,27 +512,45 @@ function BlogPostDetail() {
                   {/* Resource Links / Action Buttons */}
                   {section.links && section.links.length > 0 && (
                     <div className="my-6 grid gap-2.5 sm:grid-cols-2">
-                      {section.links.map((link, lIdx) => (
-                        <a
-                          key={lIdx}
-                          href={link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="group flex flex-col justify-between p-3.5 paper-card rounded-xl hover:border-[var(--border-strong)] transition-colors text-left"
-                        >
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="font-mono text-xs font-semibold text-[var(--foreground)] group-hover:text-[var(--accent-blue)] transition-colors">
-                              {link.label}
-                            </span>
-                            <ExternalLink className="h-3.5 w-3.5 text-[var(--muted-foreground)] group-hover:text-[var(--accent-blue)] transition-colors shrink-0" />
-                          </div>
-                          {link.description && (
-                            <p className="text-[11px] text-[var(--muted-foreground)] mt-1 line-clamp-1 font-mono">
-                              {link.description}
-                            </p>
-                          )}
-                        </a>
-                      ))}
+                      {section.links.map((link, lIdx) => {
+                        const isInternal = link.url.startsWith("/");
+                        const cardClasses =
+                          "group flex flex-col justify-between p-3.5 paper-card rounded-xl hover:border-[var(--border-strong)] transition-colors text-left";
+                        const inner = (
+                          <>
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-mono text-xs font-semibold text-[var(--foreground)] group-hover:text-[var(--accent-blue)] transition-colors">
+                                {link.label}
+                              </span>
+                              {isInternal ? (
+                                <ArrowRight className="h-3.5 w-3.5 text-[var(--muted-foreground)] group-hover:text-[var(--accent-blue)] transition-colors shrink-0" />
+                              ) : (
+                                <ExternalLink className="h-3.5 w-3.5 text-[var(--muted-foreground)] group-hover:text-[var(--accent-blue)] transition-colors shrink-0" />
+                              )}
+                            </div>
+                            {link.description && (
+                              <p className="text-[11px] text-[var(--muted-foreground)] mt-1 line-clamp-1 font-mono">
+                                {link.description}
+                              </p>
+                            )}
+                          </>
+                        );
+                        return isInternal ? (
+                          <Link key={lIdx} to={link.url} className={cardClasses}>
+                            {inner}
+                          </Link>
+                        ) : (
+                          <a
+                            key={lIdx}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={cardClasses}
+                          >
+                            {inner}
+                          </a>
+                        );
+                      })}
                     </div>
                   )}
 
@@ -471,7 +561,7 @@ function BlogPostDetail() {
                         Key Takeaway
                       </div>
                       <p className="text-xs sm:text-sm text-[var(--foreground-secondary)] leading-relaxed">
-                        {section.keyTakeaway}
+                        {renderInlineCode(section.keyTakeaway)}
                       </p>
                     </div>
                   )}

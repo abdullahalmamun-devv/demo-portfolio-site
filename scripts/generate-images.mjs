@@ -125,6 +125,13 @@ const POSTS = [
     lines: ["Stop Sharing .env in Inboxes", "Secure Secrets with", "EnvLink CLI"],
     footer: "IAMABDULLAH.DEV / FIELD NOTES",
   },
+  {
+    slug: "zero-upload-gdpr-architecture-client-side-webassembly",
+    eyebrow: "PRIVACY & WEBASSEMBLY ARCHITECTURE",
+    accent: EMERALD,
+    lines: ["Zero-Upload GDPR Architecture", "Document Scanning & Bulk PDF", "100% in Browser WASM"],
+    footer: "IAMABDULLAH.DEV / FIELD NOTES",
+  },
 ];
 
 function drawtext({

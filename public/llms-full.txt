@@ -160,30 +160,34 @@ Yes. In **Raster** (`https://iamabdullah.dev/tools/pdf-to-image`), choose PNG or
 
 ## 7. Published Technical Articles
 
-1. **Stop Sharing .env Files via Inboxes: How to Securely Share Environment Secrets with Envlink** (2025-10-12)
+1. **Zero-Upload GDPR Architecture: Moving Document Scanning and Bulk PDF Conversion to Browser WebAssembly** (2026-12-02)
+   - URL: https://iamabdullah.dev/blogs/zero-upload-gdpr-architecture-client-side-webassembly
+   - Summary: Explains why uploading passports, IDs, or contracts to cloud converters triggers EU GDPR Article 28 Data Processor paperwork (DPAs, subprocessor audits, cross-border transfers) and shares production benchmarks from Rectify and Raster: 3.31 MB immutably cached ONNX `DocCornerNet` WASM runtime (~156 ms desktop inference), 1.31 MB PDF.js bulk worker with sequential canvas disposal, 7-step binary-search compression under 100 KB (`98 * 1024` byte ceiling, `1,010 KB → 93 KB`), a 5-second DevTools Network/Offline audit checklist, and 3-line `@iamabdullah/rectify-sdk/embed` integration.
+
+2. **Stop Sharing .env Files via Inboxes: How to Securely Share Environment Secrets with Envlink** (2025-10-12)
    - URL: https://iamabdullah.dev/blogs/stop-sharing-env-files-inboxes-envlink-guide
    - Summary: Explains the risks of plaintext `.env` sharing in Slack, WhatsApp, and Telegram and walks through EnvLink's zero-account two-command CLI workflow (`npx envlink create` / `npx envlink install <id>`) backed by client-side AES-256-GCM encryption, mandatory passphrases, and ephemeral expiration.
 
-2. **Surviving a Zero-Day React2Shell Attack: How We Recovered Root & 100% CPU Under Peak Live Traffic** (2025-09-18)
+3. **Surviving a Zero-Day React2Shell Attack: How We Recovered Root & 100% CPU Under Peak Live Traffic** (2025-09-18)
    - URL: https://iamabdullah.dev/blogs/surviving-react2shell-cve-2025-55182-vps-recovery
    - Summary: Forensic post-mortem of a CVE-2025-55182 (React2Shell) exploit that pinned an 8-vCPU host at 100% CPU via disguised XMRig cryptominers. Covers out-of-band VNC rescue, `kill -STOP` inspection via `/proc/<pid>/exe`, removing cron and `chattr +i` persistence, mounting `/tmp` with `noexec`, and enforcing Docker CPU/RAM quotas—restoring service in under 45 minutes with zero data loss.
 
-3. **Why Client-Side Pixels Are Dead: Engineering Server-Side Meta CAPI & sGTM with Event Deduplication** (2025-08-24)
+4. **Why Client-Side Pixels Are Dead: Engineering Server-Side Meta CAPI & sGTM with Event Deduplication** (2025-08-24)
    - URL: https://iamabdullah.dev/blogs/engineering-server-side-meta-capi-sgtm-tracking
    - Summary: Production blueprint for bypassing Safari ITP, iOS 14.5+ ATT, and ad-blockers via dual-stream Browser Pixel + Server Meta CAPI and first-party Stape sGTM. Covers deterministic `event_id` deduplication and SHA-256 PII normalization, achieving a 99.4% purchase match rate, 8.8/10 Event Match Quality, and a 26% reduction in blended CAC on MoneTrix.
 
-4. **Preventing Cache Stampedes with Singleflight & Multi-Tier Redis: Slashing P99 Latency to 22ms** (2025-07-30)
+5. **Preventing Cache Stampedes with Singleflight & Multi-Tier Redis: Slashing P99 Latency to 22ms** (2025-07-30)
    - URL: https://iamabdullah.dev/blogs/singleflight-redis-cache-stampede-prevention-nodejs
    - Summary: Details how SubsDrop solved thundering-herd catalog spikes using an L1 in-process LRU cache (15s TTL, <0.1ms), L2 distributed Redis cache (10m TTL, ~2ms), and a TypeScript singleflight in-flight Promise latch—cutting 2,500 concurrent expired-key hits from 2,500 DB queries (284ms P99) down to 1 DB query (22ms P99, 0 dropped connections).
 
-5. **Air-Gapping MongoDB in Production: Strict Firewall Whitelisting & Secure Payment Proxies in South Asia** (2025-06-19)
+6. **Air-Gapping MongoDB in Production: Strict Firewall Whitelisting & Secure Payment Proxies in South Asia** (2025-06-19)
    - URL: https://iamabdullah.dev/blogs/air-gapping-mongodb-production-ufw-payment-proxy
    - Summary: Security blueprint for binding MongoDB port 27017 exclusively to private interfaces with UFW app-server IP whitelisting, paired with an isolated payment webhook proxy enforcing 5-minute timestamp drift bounds, constant-time `crypto.timingSafeEqual` HMAC-SHA256 verification, and atomic Redis `SET NX EX` idempotency locks.
 
-6. **Eliminating the SaaS Tax: Why We Built Proprietary AI Automation Engines over Zapier & n8n Cloud** (2025-05-22)
+7. **Eliminating the SaaS Tax: Why We Built Proprietary AI Automation Engines over Zapier & n8n Cloud** (2025-05-22)
    - URL: https://iamabdullah.dev/blogs/building-proprietary-ai-automation-engines-vs-saas-tax
    - Summary: Analyzes per-task SaaS markups at 100k–150k monthly operations ($900–$1,200+/mo on Zapier/Make/n8n Cloud) versus a ~$15/mo dedicated VPS running custom Node.js/Python webhook microservices and self-hosted n8n with full client data sovereignty.
 
-7. **Architecting a 28KB Disposable Email Platform: DNS MX Routing & Real-Time Ingress** (2025-04-14)
+8. **Architecting a 28KB Disposable Email Platform: DNS MX Routing & Real-Time Ingress** (2025-04-14)
    - URL: https://iamabdullah.dev/blogs/architecting-ultra-lightweight-disposable-email-platform-28kb
    - Summary: Engineering breakdown of `temp.subsdrop.com` built in Vanilla JS + Vite 8 under 28 KB gzipped, using `smtp.catchmail.io` MX routing and a recursive `setTimeout` poller with `AbortController`, `document.visibilitychange` pausing, and HTTP 429 exponential backoff.

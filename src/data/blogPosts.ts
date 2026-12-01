@@ -1,7 +1,14 @@
+export interface BlogSectionTable {
+  caption?: string;
+  headers: string[];
+  rows: string[][];
+}
+
 export interface BlogSection {
   id: string;
   title: string;
   paragraphs: string[];
+  table?: BlogSectionTable;
   alert?: {
     type: "warning" | "tip" | "info" | "security";
     title: string;
@@ -51,6 +58,265 @@ export interface BlogPost {
 }
 
 const rawBlogPosts: BlogPost[] = [
+  {
+    id: "zero-upload-gdpr-architecture-client-side-webassembly",
+    slug: "zero-upload-gdpr-architecture-client-side-webassembly",
+    title:
+      "Zero-Upload GDPR Architecture: Moving Document Scanning and Bulk PDF Conversion to Browser WebAssembly",
+    subtitle:
+      "Sending passports, contracts, and tax PDFs through a third-party API pulls European teams into GDPR Article 28 paperwork. Moving ONNX and PDF.js into browser memory drops the server from the compliance boundary completely.",
+    date: "December 2, 2026",
+    isoDate: "2026-12-02T03:00:00Z",
+    readTime: "6 min read",
+    category: "security",
+    categoryLabel: "Privacy & WebAssembly Architecture",
+    featured: true,
+    tags: [
+      "GDPR",
+      "WebAssembly",
+      "ONNX",
+      "PDF.js",
+      "Zero-Upload",
+      "Privacy Engineering",
+      "Rectify",
+      "Raster",
+    ],
+    imageAlt:
+      "Title card for Zero-Upload GDPR Architecture: Moving Document Scanning and Bulk PDF Conversion to Browser WebAssembly",
+    relatedSlugs: [
+      "stop-sharing-env-files-inboxes-envlink-guide",
+      "air-gapping-mongodb-production-ufw-payment-proxy",
+    ],
+    seo: {
+      metaTitle:
+        "Zero-Upload GDPR Architecture: Browser WebAssembly Document Scanning & PDF Conversion — Abdullah Al Mamun",
+      metaDescription:
+        "How running ONNX Runtime WASM and PDF.js strictly in the browser eliminates GDPR Article 28 processor paperwork, cuts server compute to $0, and compresses ID scans under 100 KB locally.",
+      keywords: [
+        "GDPR compliant document scanner",
+        "zero-upload PDF to JPG converter",
+        "GDPR Article 28 client-side WebAssembly",
+        "EU data residency browser processing",
+        "ONNX runtime WebAssembly document scanner",
+        "client-side PDF.js bulk converter",
+        "compress document under 100KB without uploading",
+        "browser-local document redaction GDPR",
+        "zero DPA document processing architecture",
+        "Rectify document scanner SDK",
+        "Raster bulk PDF to image",
+        "Schrems II client-side processing",
+      ],
+    },
+    summary:
+      "Under EU GDPR Article 28, uploading passports, payroll PDFs, or signed contracts to a cloud converter turns that vendor into a Data Processor, requiring a Data Processing Agreement (DPA), subprocessor checks, and cross-border transfer safeguards. Running ONNX WebAssembly and PDF.js strictly inside browser memory keeps zero bytes on the wire, removes the vendor from the processor chain, and costs nothing in server compute.",
+    faq: [
+      {
+        question:
+          "Does a 100% client-side WebAssembly tool require a GDPR Article 28 Data Processing Agreement?",
+        answer:
+          "When a browser tool serves static code and executes every scan, redaction, or PDF conversion locally in the user's tab with zero outbound file transfer, the tool operator never receives personal data and does not act as a GDPR Article 28 Data Processor for those files. Your own organization still remains the Data Controller once the exported document is saved or uploaded into your internal application.",
+      },
+      {
+        question:
+          "How can an EU security or compliance team verify that a web converter does not upload files?",
+        answer:
+          "Open browser DevTools, switch to the Network tab, tick Preserve log, and load the page once. You can even toggle Offline mode before dropping a sample PDF or ID image. Run the full crop, compression, or bulk ZIP export and confirm that zero POST, PUT, or FormData requests leave the browser.",
+      },
+      {
+        question:
+          "How do you compress a phone photo or PDF page strictly under 100 KB without using an online compressor?",
+        answer:
+          "Rectify and Raster run a local 7-step binary search across JPEG or WebP quality values (0.24 to 0.94) targeting a 98 KB byte ceiling (2% below 100 KB so strict upload validators do not reject rounding differences). If quality tuning alone cannot reach the cap, the canvas downscales in fixed steps (0.84 down to 0.34) until the file fits while preserving text legibility.",
+      },
+      {
+        question:
+          "What are the real technical limits of browser-local WebAssembly document processing?",
+        answer:
+          "First-time visitors must download the static runtime once (3.31 MB for Rectify's ONNX corner detector and 1.31 MB for Raster's PDF worker) before immutable browser caching takes over. Mobile browsers also enforce tighter RAM ceilings, so bulk 300 DPI PDF exports must render pages sequentially and release each canvas right after encoding.",
+      },
+    ],
+    toc: [
+      {
+        id: "the-article-28-trap",
+        title: "1. Why Cloud Document Tools Trigger EU GDPR Paperwork",
+      },
+      {
+        id: "architecture-comparison",
+        title: "2. Cloud API vs. Self-Hosted EU Server vs. Browser WebAssembly",
+      },
+      {
+        id: "real-benchmarks-and-tradeoffs",
+        title: "3. Real Numbers and Trade-Offs From Rectify and Raster",
+      },
+      {
+        id: "five-second-devtools-audit",
+        title: "4. The Five-Second DevTools Audit",
+      },
+      {
+        id: "try-or-embed-locally",
+        title: "5. Live Tools and Three-Line Embed Integration",
+      },
+    ],
+    sections: [
+      {
+        id: "the-article-28-trap",
+        title: "1. Why Cloud Document Tools Trigger EU GDPR Paperwork",
+        paragraphs: [
+          "Ask an engineer at a German HR startup or a Dutch legal tech team what happens when they add a third-party document scanner or PDF converter to their onboarding flow. Nine times out of ten, the code takes an afternoon and the legal review drags on for six weeks.",
+          "The blocker is straightforward. Passports, national IDs, rental contracts, and salary slips contain personal data under EU GDPR. The moment your frontend sends that file to a remote API hosted in us-east-1, or even an EU-hosted third-party SaaS, that vendor becomes a Data Processor under Article 28. Now your compliance team has to sign a Data Processing Agreement, review every downstream cloud subprocessor, check retention windows on temporary `/tmp` storage, and verify cross-border transfer mechanisms under Schrems II and the EU-US Data Privacy Framework.",
+          "Everyday staff run into the same wall privately. People snap a crooked photo of a passport or receive a 12-page bank PDF, search for a quick converter, and drop private paperwork onto a free cloud website that keeps files on remote disks for hours.",
+          "While building two browser utilities for my own portfolio, Rectify (a document scanner and PDF studio) and Raster (a bulk PDF-to-image converter), I noticed a much cleaner escape hatch. If no file bytes ever leave the user's browser tab, the server never touches personal data. No upload endpoint exists to audit, no `/tmp` bucket exists to breach, and the tool provider stays completely outside the Article 28 processor chain.",
+        ],
+        alert: {
+          type: "info",
+          title: "Legal Boundary Clarity",
+          content:
+            "Zero-upload removes third-party processor liability for the scanning and conversion step. It does not erase your own obligations as a Data Controller once the user takes that finished PDF or image and submits it to your backend.",
+        },
+      },
+      {
+        id: "architecture-comparison",
+        title: "2. Cloud API vs. Self-Hosted EU Server vs. Browser WebAssembly",
+        paragraphs: [
+          "Teams usually assume they have two choices for document processing: pay a cloud conversion API per page, or spin up their own EU-region container running LibreOffice, Poppler, or OpenCV. Browser WebAssembly is a third option that eliminates both server maintenance and file transit.",
+          "Here is how the three architectures stack up when handling sensitive European user documents in production:",
+        ],
+        table: {
+          caption:
+            "Architectural comparison across GDPR compliance overhead, operational cost, and failure modes.",
+          headers: [
+            "Dimension",
+            "Cloud SaaS API",
+            "Self-Hosted EU Container",
+            "100% Browser WebAssembly",
+          ],
+          rows: [
+            [
+              "GDPR Article 28 DPA",
+              "Required with vendor + subprocessor list",
+              "Internal infra (cloud host DPA still needed)",
+              "Not triggered for tool vendor (0 bytes received)",
+            ],
+            [
+              "EU Data Residency",
+              "Depends on vendor region & failover routing",
+              "Pinned to EU region (e.g., Frankfurt / Helsinki)",
+              "Data stays on the user's own hardware",
+            ],
+            [
+              "Outbound File Payload",
+              "Full raw image or PDF over HTTPS",
+              "Full raw image or PDF to your VPC",
+              "0 bytes (verifiable in DevTools Network tab)",
+            ],
+            [
+              "Server Compute Cost",
+              "Per-page API billing or monthly seats",
+              "Dedicated CPU/RAM nodes + disk cleanup jobs",
+              "$0 compute (static cached assets only)",
+            ],
+            [
+              "Temp-Disk Breach Risk",
+              "Third-party S3 / /tmp retention exposure",
+              "Misconfigured cron cleanup or bucket leak",
+              "None on server; cleared on tab close",
+            ],
+            [
+              "Primary Trade-Off",
+              "Vendor lock-in and compliance review delay",
+              "Ops overhead and traffic spike autoscaling",
+              "One-time 1.3–3.3 MB runtime download + device RAM",
+            ],
+          ],
+        },
+      },
+      {
+        id: "real-benchmarks-and-tradeoffs",
+        title: "3. Real Numbers and Trade-Offs From Rectify and Raster",
+        paragraphs: [
+          "Client-side privacy claims mean little if the app feels sluggish or chokes on real files. Both Rectify and Raster run live on Cloudflare static edge delivery right now, so I measured the exact asset weights, inference timings, and memory behavior from our production build.",
+          "For Rectify's automatic document corner detection, we self-host three static files under `/scanic-ml/`: the quantized `doccornernet_lean.ort` model (1.84 MB), `ort-wasm-simd-threaded.wasm` (1.45 MB), and its loader glue (19.1 KB). That totals 3.31 MB on a cold visit, served with `Cache-Control: public, max-age=31536000, immutable` so repeat sessions fetch zero bytes. On a mid-range desktop CPU, corner inference completes in roughly 156 ms. If a photo has low contrast or clutter behind the paper, a classical foreground edge-snapping fallback kicks in locally so the user still gets usable corners.",
+          "For Raster's bulk PDF conversion, we vendor Mozilla's `pdfjs-dist` worker (`pdf.worker.min.mjs`, 1.31 MB, also immutably cached). One bug caught us early during local development: importing worker modules directly from `/public/` caused Vite's dev server to reject them with HTTP 500 errors. Moving the core ESM bundle into `src/lib/` and instantiating the worker from a Blob URL fixed both dev and production builds without touching the root lockfile. Password-protected PDFs prompt for the passphrase inside the tab and decrypt right inside the worker.",
+          "Strict file-size caps were the most practical problem to solve. Visa, university, and government portals routinely reject uploads over 100 KB, which pushes people straight into shady online compressors. In `size-optimizer.ts`, we set every byte ceiling 2% under the advertised mark (`98 * 1024` bytes for the 100 KB preset, `196 * 1024` for 200 KB) so portals counting decimal kilobytes versus binary kibibytes never bounce a borderline file. The optimizer runs a 7-step binary search across JPEG or WebP quality from 0.24 to 0.94, and only falls back to stepped canvas downscaling (`0.84`, `0.70`, `0.56`, `0.44`, `0.34`) when quality compression alone cannot hit the budget. In testing, a 1,010 KB raw phone scan of a printed form dropped to 93 KB with every line of body text still sharp.",
+          "Running image warping or 300 DPI PDF rasterization on a serverless edge function would blow past Cloudflare Workers' 10 ms free CPU cap on the very first page. Moving that math onto the client dropped our server compute bill to $0/month while scaling horizontally with every visitor's own CPU.",
+        ],
+        alert: {
+          type: "warning",
+          title: "Honest Engineering Trade-Offs",
+          content:
+            "Browser WebAssembly is not magic. First-time visitors pay a 1.31 MB to 3.31 MB cold download before browser cache kicks in, and older 4 GB Android phones will crash if you decode 50 PDF pages into memory at once. Raster avoids OOM crashes by rendering pages sequentially, encoding each blob immediately, and resetting `canvas.width = 0` before touching the next page.",
+        },
+        keyTakeaway:
+          "Immutable edge caching turns a 1.3–3.3 MB WASM runtime into a one-time cost, while sequential canvas disposal keeps bulk 300 DPI exports stable on modest hardware at $0 server compute.",
+      },
+      {
+        id: "five-second-devtools-audit",
+        title: "4. The Five-Second DevTools Audit",
+        paragraphs: [
+          "Every online PDF website puts a padlock icon in the footer and writes 'your files are secure' next to it. Usually that only means HTTPS in transit before the file lands on an S3 bucket in Virginia.",
+          "With a genuine zero-upload tool, you do not need to trust a privacy policy. Any developer or EU data protection officer can verify it in five seconds:",
+          "1. Open `/tools/rectify` or `/tools/pdf-to-image` in Chrome, Edge, Firefox, or Safari. 2. Open DevTools (`F12`), go to the Network tab, and check Preserve log. 3. Optional hard proof: switch Network throttling to Offline once the page finishes loading. 4. Drop a test ID photo or multi-page PDF, crop or pick a page range, apply blackout redaction or a `< 100 KB` limit, and export the final PDF or ZIP.",
+          "Watch the Network tab while all of that happens. After the initial static JS/WASM assets finish loading, you will see zero outbound `POST` or `PUT` calls and zero `multipart/form-data` payloads. Even with your Wi-Fi switched off, the scan and export still finish.",
+        ],
+      },
+      {
+        id: "try-or-embed-locally",
+        title: "5. Live Tools and Three-Line Embed Integration",
+        paragraphs: [
+          "If you just need to straighten a passport photo, put front and back of an ID card onto one A4 sheet, permanently flatten blackout redactions, or batch-convert PDFs to 300 DPI JPG/PNG/WebP ZIP archives, both studios are live and free with no account wall.",
+          "If you are building a SaaS portal, KYC onboarding form, or European HR dashboard and want users to clean and compress documents before uploading them straight to your own EU backend, you do not have to rebuild the ONNX pipeline. Our Cloudflare `_headers` config explicitly relaxes `frame-ancestors *` and `camera=*` on `/tools/rectify`, so you can open the scanner in a centered popup or iframe via `@iamabdullah/rectify-sdk` and receive the finished `File` object over origin-verified `postMessage`.",
+          "Because the `File` passes directly from the scanner tab to your app in local browser memory, our servers never see your user's document, and your backend receives a clean, `< 100 KB` PDF ready for your own encrypted EU bucket.",
+        ],
+        codeBlock: {
+          language: "typescript",
+          filename: "kyc-upload-button.ts",
+          code: `import { openRectifyPopup } from "@iamabdullah/rectify-sdk/embed";
+
+export async function capturePrivateDocument() {
+  // Runs 100% in the user's browser; zero bytes hit iamabdullah.dev
+  const result = await openRectifyPopup({
+    mode: "single",
+    format: "pdf",
+    maxKb: 100,
+    sizeMode: "a4",
+    primaryLabel: "Attach to Application",
+  });
+
+  if (!result) return null;
+
+  // Upload directly from the user's device to your own EU-hosted API
+  const form = new FormData();
+  form.append("document", result.file, result.fileName);
+  return fetch("/api/eu/documents", { method: "POST", body: form });
+}`,
+        },
+        links: [
+          {
+            label: "Open Rectify Document Scanner",
+            url: "/tools/rectify",
+            description: "100% browser-local scanner, redaction & <100 KB A4 PDF studio",
+          },
+          {
+            label: "Open Raster Bulk PDF-to-Image",
+            url: "/tools/pdf-to-image",
+            description: "Client-side multi-PDF to 150–300 DPI JPG/PNG/WebP & ZIP",
+          },
+          {
+            label: "Rectify Embed API & Docs",
+            url: "/tools/rectify/docs",
+            description: "Live postMessage playground and iframe integration guide",
+          },
+          {
+            label: "@iamabdullah/rectify-sdk on npm",
+            url: "https://www.npmjs.com/package/@iamabdullah/rectify-sdk",
+            description: "Zero-dependency client-side scanner SDK and React bindings",
+          },
+        ],
+        keyTakeaway:
+          "You can give European users document scanning, permanent redaction, and strict <100 KB compression without signing another third-party DPA, simply by keeping the compute inside the browser.",
+      },
+    ],
+  },
   {
     id: "stop-sharing-env-files-inboxes-envlink-guide",
     slug: "stop-sharing-env-files-inboxes-envlink-guide",

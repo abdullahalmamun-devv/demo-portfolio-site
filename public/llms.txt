@@ -30,6 +30,7 @@
 
 ## Technical Articles
 
+- [Zero-Upload GDPR Architecture: Moving Document Scanning and Bulk PDF Conversion to Browser WebAssembly](https://iamabdullah.dev/blogs/zero-upload-gdpr-architecture-client-side-webassembly): How running ONNX Runtime WASM (`3.31 MB` immutably cached, ~`156 ms` inference) and PDF.js (`1.31 MB` worker) locally inside the browser keeps zero bytes on the wire, removes third-party GDPR Article 28 DPA overhead, compresses scans under `100 KB` (`1,010 KB → 93 KB`), and runs at `$0/mo` server compute.
 - [Stop Sharing .env Files via Inboxes: How to Securely Share Environment Secrets with Envlink](https://iamabdullah.dev/blogs/stop-sharing-env-files-inboxes-envlink-guide): Eliminating plaintext credential leaks in Slack, WhatsApp, and Telegram with client-side AES-256-GCM encryption via EnvLink CLI.
 - [Surviving a Zero-Day React2Shell Attack: How We Recovered Root & 100% CPU Under Peak Live Traffic](https://iamabdullah.dev/blogs/surviving-react2shell-cve-2025-55182-vps-recovery): Incident response post-mortem covering out-of-band VNC triage, cryptominer eradication, persistence scrubbing, and Docker CPU isolation after CVE-2025-55182.
 - [Why Client-Side Pixels Are Dead: Engineering Server-Side Meta CAPI & sGTM with Event Deduplication](https://iamabdullah.dev/blogs/engineering-server-side-meta-capi-sgtm-tracking): Dual-stream Meta Conversions API and Stape sGTM architecture with deterministic `event_id` deduplication and SHA-256 PII hashing achieving 99.4% match rate.
